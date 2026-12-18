@@ -1,5 +1,56 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import Lenis from 'lenis'
 import { config } from './config'
+
+type EffectLevel = 'leve' | 'equilibrado' | 'fora-da-casinha'
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** View Transition suave entre estados (tema/nível), com fallback instantâneo. */
+function withViewTransition(update: () => void, enabled: boolean) {
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => void }
+  if (enabled && !prefersReducedMotion() && doc.startViewTransition) {
+    doc.startViewTransition(() => flushSync(update))
+  } else {
+    update()
+  }
+}
+
+/**
+ * Título revelado por máscara, palavra a palavra (linha a linha no fluxo natural):
+ * cada palavra sobe por trás de um recorte quando a seção entra na tela.
+ */
+function MaskedTitle({
+  segments,
+  className = '',
+  as: Tag = 'h2',
+}: {
+  segments: { text: string; grad?: boolean; cool?: boolean }[]
+  className?: string
+  as?: 'h2' | 'h3'
+}) {
+  let wordIndex = 0
+  return (
+    <Tag className={`mask-title ${className}`} aria-label={segments.map((s) => s.text).join(' ')}>
+      {segments.map((seg, si) => (
+        <span key={si} aria-hidden="true">
+          {seg.text.split(' ').filter(Boolean).map((word) => (
+            <span key={wordIndex} className="mask-word">
+              <span
+                className={seg.grad ? 'grad-text' : seg.cool ? 'cool-text' : undefined}
+                style={{ ['--wi' as string]: wordIndex++ }}
+              >
+                {word}
+              </span>
+            </span>
+          ))}
+        </span>
+      ))}
+    </Tag>
+  )
+}
 
 /* ---------- utilidades ---------- */
 function useReveal() {
@@ -165,7 +216,7 @@ function Mock({ kind }: { kind: string }) {
 /* ---------- app ---------- */
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('portfolio_theme') as 'dark' | 'light') || 'dark')
-  const [level, setLevel] = useState<(typeof levels)[number]['id']>('equilibrado')
+  const [level, setLevel] = useState<EffectLevel>('equilibrado')
   const [service, setService] = useState<(typeof services)[number]['id']>('site')
   const [name, setName] = useState('')
   const [business, setBusiness] = useState('')
@@ -173,6 +224,7 @@ export default function App() {
   const [copied, setCopied] = useState(false)
   const [playing, setPlaying] = useState(false)
   const heroRef = useRef<HTMLElement>(null)
+  const heroSceneRef = useRef<HTMLDivElement>(null)
   const p = useScrollProgress(heroRef)
   useReveal()
 
@@ -180,6 +232,96 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('portfolio_theme', theme)
   }, [theme])
+
+  /* O seletor de nível manda na intensidade de todos os efeitos. */
+  useEffect(() => {
+    document.documentElement.dataset.effect = level
+  }, [level])
+
+  /*
+   * Efeito 1 — smooth scroll com inércia (Lenis).
+   * Desligado no nível Leve e para quem prefere movimento reduzido;
+   * âncoras deslizam até a seção em vez de saltar.
+   */
+  useEffect(() => {
+    if (level === 'leve' || prefersReducedMotion()) return
+    const lenis = new Lenis({
+      lerp: level === 'fora-da-casinha' ? 0.07 : 0.1,
+      smoothWheel: true,
+      // No toque, a inércia nativa do celular já é boa; Lenis cuida da roda/teclado.
+      syncTouch: false,
+    })
+    let raf = 0
+    const loop = (time: number) => {
+      lenis.raf(time)
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+
+    const onAnchor = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]')
+      if (!link) return
+      const id = link.getAttribute('href')!.slice(1)
+      const target = id ? document.getElementById(id) : document.body
+      if (!target) return
+      e.preventDefault()
+      lenis.scrollTo(target as HTMLElement, { offset: id ? -88 : 0, duration: 1.4 })
+      history.replaceState(null, '', `#${id}`)
+    }
+    document.addEventListener('click', onAnchor)
+    return () => {
+      document.removeEventListener('click', onAnchor)
+      cancelAnimationFrame(raf)
+      lenis.destroy()
+    }
+  }, [level])
+
+  /*
+   * Efeito 3 — hero vivo mesmo parado: parallax/tilt com o mouse no desktop
+   * e com o giroscópio no celular (onde o navegador permite sem permissão).
+   */
+  useEffect(() => {
+    const scene = heroSceneRef.current
+    if (!scene || level === 'leve' || prefersReducedMotion()) return
+    const setVars = (x: number, y: number) => {
+      scene.style.setProperty('--mx', x.toFixed(3))
+      scene.style.setProperty('--my', y.toFixed(3))
+    }
+    const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      setVars((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1)
+    }
+    const onOrientation = (e: DeviceOrientationEvent) => {
+      if (e.gamma == null || e.beta == null) return
+      setVars(
+        Math.max(-1, Math.min(1, e.gamma / 28)),
+        Math.max(-1, Math.min(1, (e.beta - 45) / 28)),
+      )
+    }
+    window.addEventListener('pointermove', onPointer, { passive: true })
+    window.addEventListener('deviceorientation', onOrientation)
+    return () => {
+      window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('deviceorientation', onOrientation)
+      setVars(0, 0)
+    }
+  }, [level])
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    withViewTransition(() => {
+      document.documentElement.dataset.theme = next
+      setTheme(next)
+    }, level !== 'leve')
+  }
+
+  const changeLevel = (next: EffectLevel) => {
+    if (next === level) return
+    withViewTransition(() => {
+      document.documentElement.dataset.effect = next
+      setLevel(next)
+    }, next !== 'leve' && level !== 'leve')
+  }
 
   const stage = p < 0.38 ? 0 : p < 0.72 ? 1 : 2
   const titles = ['Isso é um site', 'Isso é um sistema', 'Isso é a sua empresa crescendo']
@@ -219,7 +361,7 @@ export default function App() {
             <a href="#projetos">Projetos</a><a href="#demo">Demo</a><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a>
           </nav>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            <button type="button" onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
               className="glass rounded-full w-10 h-10 grid place-items-center">{theme === 'dark' ? '☀️' : '🌙'}</button>
             <a href="#orcamento" className="grad-btn rounded-full px-4 py-2 text-sm">Pedir orçamento</a>
@@ -234,38 +376,59 @@ export default function App() {
             <p className="glass rounded-full px-4 py-1.5 text-sm font-bold muted mb-5">
               {config.role} · {config.city}
             </p>
-            <h1 key={stage} className="text-4xl sm:text-6xl lg:text-7xl font-black max-w-4xl leading-tight">
-              {titles[stage].split(' ').slice(0, -1).join(' ')}{' '}
-              <span className="grad-text">{titles[stage].split(' ').slice(-1)}</span>
+            <h1 key={stage} className="mask-title mask-title-hero text-4xl sm:text-6xl lg:text-7xl font-black max-w-4xl leading-tight"
+              aria-label={titles[stage]}>
+              {titles[stage].split(' ').map((word, i, arr) => (
+                <span key={i} className="mask-word" aria-hidden="true">
+                  <span className={i === arr.length - 1 ? 'grad-text' : undefined}
+                    style={{ ['--wi' as string]: i }}>{word}</span>
+                </span>
+              ))}
             </h1>
             <p className="muted max-w-xl mt-5 text-base sm:text-lg">
               Role a página e veja as peças se montarem — é assim que eu construo para a sua empresa:
               bonito por fora, organizado por dentro, pensando no seu crescimento.
             </p>
 
-            <div className="relative w-full max-w-3xl h-56 sm:h-64 mt-10" aria-hidden="true">
-              <div className="glass rounded-3xl p-4 absolute left-0 top-6 w-44 sm:w-56 text-left" style={piece(-160, 60, -14, 0)}>
-                <div className="h-16 rounded-2xl mb-3" style={{ background: 'linear-gradient(135deg,#ff7a18,#ffd21f)' }} />
-                <div className="h-2.5 rounded-full mb-2" style={{ background: 'rgba(94,180,255,.6)', width: '80%' }} />
-                <div className="h-2.5 rounded-full" style={{ background: 'rgba(94,180,255,.35)', width: '55%' }} />
-                <p className="text-xs font-bold mt-3 muted">Site da sua empresa</p>
-              </div>
-              <div className="glass rounded-[2rem] p-3 absolute right-0 top-0 w-28 sm:w-32" style={piece(160, -50, 12, 0.12)}>
-                <p className="text-xs font-black">Lead quente 🔥</p>
-                <p className="grad-text text-3xl font-black">97</p>
-                <p className="text-[11px] muted">score de calor</p>
-              </div>
-              <div className="glass rounded-3xl px-4 py-3 absolute left-[38%] bottom-0" style={piece(0, 130, 6, 0.24)}>
-                <p className="text-sm font-bold">💬 “Quero um orçamento!”</p>
-                <p className="text-[11px] muted">chegando no seu WhatsApp</p>
-              </div>
-              <div className="glass rounded-3xl p-4 absolute right-[16%] bottom-8 hidden sm:block" style={piece(90, 110, -8, 0.32)}>
-                <div className="flex items-end gap-1.5 h-14">
-                  {[40, 65, 52, 85, 100].map((h, i) => (
-                    <div key={i} className="w-4 rounded-t-md" style={{ height: `${h}%`, background: i === 4 ? 'linear-gradient(180deg,#ffd21f,#ff7a18)' : 'linear-gradient(180deg,#22d3ee,#2f8bff)' }} />
-                  ))}
+            <div ref={heroSceneRef} className="hero-scene relative w-full max-w-3xl h-56 sm:h-64 mt-10" aria-hidden="true">
+              <div className="absolute left-0 top-6 w-44 sm:w-56 text-left" style={piece(-160, 60, -14, 0)}>
+                <div className="hero-float" style={{ ['--depth' as string]: '10px', ['--float-delay' as string]: '0s' }}>
+                  <div className="glass rounded-3xl p-4">
+                    <div className="h-16 rounded-2xl mb-3" style={{ background: 'linear-gradient(135deg,#ff7a18,#ffd21f)' }} />
+                    <div className="h-2.5 rounded-full mb-2" style={{ background: 'rgba(94,180,255,.6)', width: '80%' }} />
+                    <div className="h-2.5 rounded-full" style={{ background: 'rgba(94,180,255,.35)', width: '55%' }} />
+                    <p className="text-xs font-bold mt-3 muted">Site da sua empresa</p>
+                  </div>
                 </div>
-                <p className="text-[11px] muted mt-2">sua empresa crescendo</p>
+              </div>
+              <div className="absolute right-0 top-0 w-28 sm:w-32" style={piece(160, -50, 12, 0.12)}>
+                <div className="hero-float" style={{ ['--depth' as string]: '18px', ['--float-delay' as string]: '-1.6s' }}>
+                  <div className="glass rounded-[2rem] p-3">
+                    <p className="text-xs font-black">Lead quente 🔥</p>
+                    <p className="grad-text text-3xl font-black">97</p>
+                    <p className="text-[11px] muted">score de calor</p>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute left-[38%] bottom-0" style={piece(0, 130, 6, 0.24)}>
+                <div className="hero-float" style={{ ['--depth' as string]: '14px', ['--float-delay' as string]: '-3.1s' }}>
+                  <div className="glass rounded-3xl px-4 py-3">
+                    <p className="text-sm font-bold">💬 “Quero um orçamento!”</p>
+                    <p className="text-[11px] muted">chegando no seu WhatsApp</p>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute right-[16%] bottom-8 hidden sm:block" style={piece(90, 110, -8, 0.32)}>
+                <div className="hero-float" style={{ ['--depth' as string]: '7px', ['--float-delay' as string]: '-4.4s' }}>
+                  <div className="glass rounded-3xl p-4">
+                    <div className="flex items-end gap-1.5 h-14">
+                      {[40, 65, 52, 85, 100].map((h, i) => (
+                        <div key={i} className="w-4 rounded-t-md" style={{ height: `${h}%`, background: i === 4 ? 'linear-gradient(180deg,#ffd21f,#ff7a18)' : 'linear-gradient(180deg,#22d3ee,#2f8bff)' }} />
+                      ))}
+                    </div>
+                    <p className="text-[11px] muted mt-2">sua empresa crescendo</p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -280,7 +443,7 @@ export default function App() {
         <section className="max-w-6xl mx-auto px-5 py-16 reveal">
           <div className="glass rounded-[2rem] p-6 sm:p-10 grid md:grid-cols-2 gap-8">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black">Eu construo a <span className="grad-text">casa</span> da sua empresa na internet</h2>
+              <MaskedTitle className="text-2xl sm:text-3xl font-black" segments={[{ text: 'Eu construo a' }, { text: 'casa', grad: true }, { text: 'da sua empresa na internet' }]} />
               <p className="muted mt-3">Site e sistema sob medida, com visual que passa confiança e organização que economiza seu tempo.</p>
               <ul className="mt-4 space-y-2 font-semibold">
                 <li>✅ Criação de sites</li>
@@ -289,7 +452,7 @@ export default function App() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-black">Sendo direto com você</h3>
+              <MaskedTitle as="h3" className="text-xl font-black" segments={[{ text: 'Sendo direto com você' }]} />
               <p className="muted mt-3">
                 Eu <strong>não</strong> vendo marketing, SEO, tráfego pago nem gestão de redes sociais —
                 e não prometo venda nem número de clientes. Meu trabalho é a estrutura:
@@ -302,7 +465,7 @@ export default function App() {
 
         {/* ===== Projetos como cenas ===== */}
         <section id="projetos" className="max-w-6xl mx-auto px-5 py-10">
-          <h2 className="text-3xl sm:text-5xl font-black reveal">Projetos reais, <span className="grad-text">cena por cena</span></h2>
+          <MaskedTitle className="text-3xl sm:text-5xl font-black reveal" segments={[{ text: 'Projetos reais,' }, { text: 'cena por cena', grad: true }]} />
           <p className="muted mt-3 max-w-2xl reveal">Tudo abaixo foi construído de verdade. As telas de demonstração usam dados fictícios para proteger os clientes.</p>
           <div className="mt-14 space-y-24">
             {projects.map((proj, i) => (
@@ -311,7 +474,7 @@ export default function App() {
                 <div className={`relative grid md:grid-cols-2 gap-8 items-center ${i % 2 ? 'md:[direction:rtl]' : ''}`}>
                   <div className="[direction:ltr]">
                     <p className="cool-text font-black text-sm uppercase tracking-widest">{proj.tag}</p>
-                    <h3 className="text-3xl sm:text-4xl font-black mt-2">{proj.headline}</h3>
+                    <MaskedTitle as="h3" className="text-3xl sm:text-4xl font-black mt-2" segments={[{ text: proj.headline }]} />
                     <p className="muted mt-3">{proj.text}</p>
                     <ul className="mt-4 space-y-1.5 font-semibold">
                       {proj.points.map((pt) => <li key={pt}>▸ {pt}</li>)}
@@ -330,7 +493,7 @@ export default function App() {
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div>
               <p className="cool-text font-black text-sm uppercase tracking-widest">Demo viva · 24 segundos</p>
-              <h2 className="text-3xl sm:text-5xl font-black mt-2">Veja a Central de Leads <span className="grad-text">funcionando</span></h2>
+              <MaskedTitle className="text-3xl sm:text-5xl font-black mt-2" segments={[{ text: 'Veja a Central de Leads' }, { text: 'funcionando', grad: true }]} />
               <p className="muted mt-4">
                 Login, visão geral, score de calor e funil — gravado com uma empresa fictícia criada só para a demonstração.
                 Nenhum dado de cliente real aparece no vídeo.
@@ -366,12 +529,12 @@ export default function App() {
 
         {/* ===== Serviços ===== */}
         <section id="servicos" className="max-w-6xl mx-auto px-5 py-14">
-          <h2 className="text-3xl sm:text-5xl font-black reveal">O que eu <span className="grad-text">crio</span> para você</h2>
+          <MaskedTitle className="text-3xl sm:text-5xl font-black reveal" segments={[{ text: 'O que eu' }, { text: 'crio', grad: true }, { text: 'para você' }]} />
           <div className="grid md:grid-cols-3 gap-5 mt-10">
             {services.map((s) => (
               <article key={s.id} className="glass rounded-[1.8rem] p-6 reveal flex flex-col">
                 <span className="text-4xl" aria-hidden="true">{s.icon}</span>
-                <h3 className="text-2xl font-black mt-4">{s.title}</h3>
+                <MaskedTitle as="h3" className="text-2xl font-black mt-4" segments={[{ text: s.title }]} />
                 <p className="muted mt-2 flex-1">{s.text}</p>
                 <p className="grad-text font-black text-lg mt-5">{s.price ?? 'Pedir orçamento'}</p>
                 <a href="#orcamento" onClick={() => setService(s.id)} className="glass rounded-full px-5 py-2.5 font-bold text-center mt-4">Quero este</a>
@@ -386,7 +549,7 @@ export default function App() {
         {/* ===== Efeito x velocidade ===== */}
         <section className="max-w-6xl mx-auto px-5 py-14 reveal">
           <div className="glass rounded-[2rem] p-6 sm:p-10">
-            <h2 className="text-3xl sm:text-4xl font-black">Efeito <span className="cool-text">×</span> velocidade: <span className="grad-text">você escolhe</span></h2>
+            <MaskedTitle className="text-3xl sm:text-4xl font-black" segments={[{ text: 'Efeito' }, { text: '×', cool: true }, { text: 'velocidade:' }, { text: 'você escolhe', grad: true }]} />
             <p className="muted mt-3 max-w-3xl">
               Esta página é a vitrine — ela mostra o máximo que dá para fazer. No site da sua empresa, a gente equilibra:
               animação pesada pode deixar a página mais lenta em celular fraco, e cliente não espera.
@@ -395,7 +558,7 @@ export default function App() {
             <div className="flex flex-wrap gap-3 mt-7" role="radiogroup" aria-label="Nível de efeito do site">
               {levels.map((l) => (
                 <button key={l.id} type="button" role="radio" aria-checked={level === l.id}
-                  onClick={() => setLevel(l.id)}
+                  onClick={() => changeLevel(l.id)}
                   className={`rounded-full px-5 py-2.5 font-black ${level === l.id ? 'grad-btn' : 'glass'}`}>
                   {l.label}
                 </button>
@@ -408,7 +571,7 @@ export default function App() {
 
         {/* ===== Como funciona ===== */}
         <section id="como-funciona" className="max-w-6xl mx-auto px-5 py-14">
-          <h2 className="text-3xl sm:text-5xl font-black reveal">Como <span className="grad-text">funciona</span></h2>
+          <MaskedTitle className="text-3xl sm:text-5xl font-black reveal" segments={[{ text: 'Como' }, { text: 'funciona', grad: true }]} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
             {[
               ['1', 'Conversa', 'Você me conta da sua empresa e do que precisa. Sem compromisso e sem linguagem técnica.'],
@@ -418,7 +581,7 @@ export default function App() {
             ].map(([n, t, d]) => (
               <article key={n} className="glass rounded-[1.8rem] p-6 reveal">
                 <span className="grad-text text-5xl font-black">{n}</span>
-                <h3 className="text-xl font-black mt-3">{t}</h3>
+                <MaskedTitle as="h3" className="text-xl font-black mt-3" segments={[{ text: t }]} />
                 <p className="muted mt-2">{d}</p>
               </article>
             ))}
@@ -429,7 +592,7 @@ export default function App() {
         <section id="orcamento" className="max-w-6xl mx-auto px-5 py-16 reveal">
           <div className="glass rounded-[2rem] p-6 sm:p-10 grid lg:grid-cols-2 gap-10">
             <div>
-              <h2 className="text-3xl sm:text-5xl font-black">Vamos construir a <span className="grad-text">sua casa</span>?</h2>
+              <MaskedTitle className="text-3xl sm:text-5xl font-black" segments={[{ text: 'Vamos construir a' }, { text: 'sua casa?', grad: true }]} />
               <p className="muted mt-4">
                 Preencha ao lado e a mensagem já sai pronta. Você revisa antes de enviar —
                 nada é enviado sem você apertar o botão.

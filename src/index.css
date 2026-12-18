@@ -43,12 +43,19 @@ html[data-theme='light'] {
 }
 
 html { scroll-behavior: smooth; }
+/* Nível Leve: sem inércia nem deslize — rolagem direta e leve */
+html[data-effect='leve'] { scroll-behavior: auto; }
+/* Lenis (smooth scroll com inércia) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 ::selection { background: var(--orange); color: #fff; }
 
@@ -122,10 +129,92 @@ body {
 /* Reveal on scroll */
 .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .reveal.visible { opacity: 1; transform: none; }
+
+/*
+ * Efeito 2 — título revelado por máscara, palavra a palavra:
+ * cada palavra sobe por trás de um recorte (overflow hidden) com atraso em cascata.
+ */
+.mask-word {
+  display: inline-block; overflow: hidden; vertical-align: bottom;
+  padding: 0.08em 0 0.14em; margin: -0.08em 0.26em -0.14em 0;
+}
+.mask-word:last-child { margin-right: 0; }
+.mask-word > span {
+  display: inline-block; transform: translateY(115%) rotate(2deg);
+  transition: transform .85s cubic-bezier(.19,1,.22,1);
+  transition-delay: calc(var(--wi, 0) * 55ms);
+  will-change: transform;
+}
+.reveal.visible .mask-word > span,
+.mask-title.reveal.visible .mask-word > span { transform: translateY(0) rotate(0deg); }
+/* Hero: a máscara anima na troca de etapa do scrollytelling */
+.mask-title-hero .mask-word > span { animation: mask-rise .8s cubic-bezier(.19,1,.22,1) both; animation-delay: calc(var(--wi, 0) * 60ms); }
+@keyframes mask-rise {
+  from { transform: translateY(115%) rotate(2deg); }
+  to { transform: translateY(0) rotate(0deg); }
+}
+
+/*
+ * Efeito 3 — hero vivo parado: cartões flutuando em ritmos diferentes
+ * + parallax/tilt seguindo mouse ou giroscópio (--mx/--my de -1 a 1).
+ */
+.hero-scene {
+  --mx: 0; --my: 0;
+  transform: perspective(1100px) rotateX(calc(var(--my) * -2.5deg)) rotateY(calc(var(--mx) * 3.5deg));
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+  transform-style: preserve-3d;
+}
+.hero-float {
+  animation: hero-float 6.5s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: transform;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translate(calc(var(--mx, 0) * var(--depth, 10px)), calc(var(--my, 0) * var(--depth, 10px) * 0.6)) rotate(-0.6deg); }
+  50% { transform: translate(calc(var(--mx, 0) * var(--depth, 10px)), calc(var(--my, 0) * var(--depth, 10px) * 0.6 - 11px)) rotate(0.6deg); }
+}
+html[data-effect='fora-da-casinha'] .hero-float { animation-duration: 4.8s; }
+
+/*
+ * Efeito 5 — view transitions entre estados (tema claro/escuro, nível de efeito):
+ * crossfade com leve escala, sem corte seco.
+ */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: .55s;
+  animation-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+::view-transition-old(root) { animation-name: vt-out; }
+::view-transition-new(root) { animation-name: vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: scale(0.995); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(1.008); } }
+/* Troca de tema/nível também suaviza as cores dos componentes glass */
+body, .glass, .grad-btn, input, select, textarea {
+  transition: background-color .45s ease, border-color .45s ease, color .45s ease;
+}
+.glass.reveal {
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1),
+    background-color .45s ease, border-color .45s ease, color .45s ease;
+}
+.grad-btn {
+  transition: transform .2s ease, box-shadow .2s ease,
+    background-color .45s ease, border-color .45s ease, color .45s ease;
+}
+
+/* Nível Leve manda: efeitos reduzidos/desligados, conteúdo direto */
+html[data-effect='leve'] .hero-scene { transform: none; transition: none; }
+html[data-effect='leve'] .hero-float,
+html[data-effect='leve'] .floaty { animation: none !important; }
+html[data-effect='leve'] .mask-word > span { transform: none; transition: none; animation: none; }
+html[data-effect='leve'] .reveal { transform: none; transition: opacity .3s ease; }
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
-  .floaty { animation: none !important; }
+  .floaty, .hero-float { animation: none !important; }
+  .hero-scene { transform: none; transition: none; }
+  .mask-word > span { transform: none; transition: none; animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  body, .glass, .grad-btn, input, select, textarea { transition: none; }
 }
 @keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--tilt,0deg)); } 50% { transform: translateY(-12px) rotate(var(--tilt,0deg)); } }
 .floaty { animation: floaty 6s ease-in-out infinite; }
