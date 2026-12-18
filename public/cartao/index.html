@@ -2,148 +2,274 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bruno Ectory — Cartão Digital</title>
-<meta name="description" content="Bruno Ectory — criação de sites e sistemas para pequenas empresas. Veja o portfólio e peça um orçamento pelo WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bruno Ectory — Sites e Sistemas</title>
+<meta name="description" content="Cartão digital de Bruno Ectory: sites e sistemas sob medida para pequenas empresas em Sorocaba. Veja o portfólio e peça um orçamento.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bruno Ectory — Sites e sistemas para sua empresa crescer">
-<meta property="og:description" content="Cartão digital: portfólio, WhatsApp de orçamento, GitHub e LinkedIn.">
-<meta name="theme-color" content="#07142e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a18'/%3E%3Cstop offset='1' stop-color='%23ffd21f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2307142e'/%3E%3Ctext x='50' y='68' font-size='48' font-family='Arial' font-weight='bold' text-anchor='middle' fill='url(%23g)'%3EBE%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Bruno Ectory — Sites e Sistemas">
+<meta property="og:description" content="Cartão digital de Bruno Ectory: sites e sistemas sob medida para pequenas empresas em Sorocaba. Veja o portfólio e peça um orçamento.">
+<meta name="theme-color" content="#050b1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd60a'/%3E%3Cstop offset='.45' stop-color='%23ffb300'/%3E%3Cstop offset='1' stop-color='%23ff7a18'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='28' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%231c0e00'%3EBE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  :root{--navy:#07142e;--orange:#ff7a18;--yellow:#ffd21f;--cyan:#22d3ee;--blue:#38bdf8}
+  :root{
+    --navy:#050b1e;--navy-2:#081331;--ink:#f4f7ff;--muted:#b9c6e8;
+    --orange:#ff7a18;--amber:#ffb300;--yellow:#ffd60a;
+    --cyan:#22d3ee;--blue:#2f7bff;
+    --glass:rgba(120,170,255,.08);--glass-border:rgba(150,195,255,.22);
+    color-scheme:dark;
+  }
   html,body{min-height:100%}
   body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:"Manrope",system-ui,sans-serif;color:var(--ink);
     background:
-      radial-gradient(60% 45% at 15% 0%,rgba(255,122,24,.38),transparent 65%),
-      radial-gradient(55% 40% at 90% 12%,rgba(255,210,31,.26),transparent 65%),
-      radial-gradient(70% 55% at 50% 110%,rgba(34,211,238,.30),transparent 65%),
-      linear-gradient(160deg,#0a1c40 0%,var(--navy) 55%,#040b1d 100%);
-    color:#eef4ff;display:flex;align-items:center;justify-content:center;
-    padding:28px 16px 36px;overflow-x:hidden;
+      radial-gradient(1100px 620px at 85% -10%,rgba(255,122,24,.34),transparent 65%),
+      radial-gradient(900px 560px at -15% 30%,rgba(47,123,255,.34),transparent 65%),
+      radial-gradient(700px 500px at 50% 115%,rgba(34,211,238,.20),transparent 65%),
+      linear-gradient(180deg,var(--navy-2),var(--navy) 55%);
+    overflow-x:hidden;
   }
+  .orb{position:fixed;border-radius:50%;filter:blur(46px);opacity:.55;pointer-events:none;z-index:0}
+  .orb.a{width:280px;height:280px;background:#ff8a1e;top:-70px;right:-60px;animation:drift 11s ease-in-out infinite alternate}
+  .orb.b{width:240px;height:240px;background:#1e9bff;bottom:6%;left:-90px;animation:drift 13s ease-in-out infinite alternate-reverse}
+  .orb.c{width:150px;height:150px;background:#ffd60a;top:44%;right:-70px;opacity:.35;animation:drift 9s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate(-26px,34px) scale(1.12)}}
+  main{position:relative;z-index:1;max-width:520px;margin:0 auto;
+    padding:34px 18px calc(30px + env(safe-area-inset-bottom))}
+  @media (min-width:760px){main{padding-top:56px}}
   .card{
-    width:100%;max-width:430px;position:relative;text-align:center;
-    background:linear-gradient(160deg,rgba(56,189,248,.14),rgba(255,255,255,.05) 45%,rgba(255,122,24,.10));
-    border:1px solid rgba(125,211,252,.35);border-radius:28px;
-    padding:38px 26px 28px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);
-    animation:rise .8s cubic-bezier(.2,.8,.2,1) both;
+    position:relative;overflow:hidden;text-align:center;
+    background:linear-gradient(160deg,rgba(140,185,255,.14),rgba(90,140,255,.05) 45%,rgba(255,150,40,.07));
+    border:1px solid var(--glass-border);border-radius:32px;
+    padding:34px 26px 28px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);
+    animation:rise .8s cubic-bezier(.2,.8,.25,1) both;
   }
+  @media (max-width:380px){.card{padding:30px 20px 24px}}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan),var(--yellow),var(--orange))}
+  .card::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);
+    animation:shine 6.5s ease-in-out infinite}
+  @keyframes shine{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
   @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
   .mono{
-    width:96px;height:96px;margin:0 auto 18px;border-radius:28px;position:relative;
+    width:92px;height:92px;margin:2px auto 18px;border-radius:28px;position:relative;
     display:flex;align-items:center;justify-content:center;
-    font-size:40px;font-weight:900;letter-spacing:.02em;color:#1a1002;
-    background:linear-gradient(135deg,var(--orange),var(--yellow));
-    box-shadow:0 18px 44px rgba(255,140,20,.45),inset 0 2px 0 rgba(255,255,255,.55);
-    animation:float 4.5s ease-in-out infinite;
+    font-family:"Sora",system-ui,sans-serif;font-size:34px;font-weight:800;letter-spacing:.5px;color:#1c0e00;
+    background:linear-gradient(135deg,#ffd60a,#ffb300 45%,#ff7a18);
+    box-shadow:0 16px 38px rgba(255,140,20,.42),inset 0 2px 0 rgba(255,255,255,.55);
+    animation:floaty 5s ease-in-out infinite;
   }
-  .mono::after{content:"";position:absolute;inset:-10px;border-radius:34px;
-    border:1px solid rgba(56,189,248,.55);animation:pulse 4.5s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
-  @keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.95;transform:scale(1.035)}}
-  h1{font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.01em}
-  h1 .grad{background:linear-gradient(90deg,var(--orange),var(--yellow));
+  .mono::after{content:"";position:absolute;inset:-9px;border-radius:36px;
+    border:1.5px solid rgba(255,180,60,.4);animation:pulse 3.2s ease-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes pulse{0%{transform:scale(.97);opacity:.9}70%{transform:scale(1.1);opacity:0}100%{transform:scale(1.1);opacity:0}}
+  h1{font-family:"Sora",system-ui,sans-serif;font-size:clamp(34px,9vw,44px);
+    font-weight:800;line-height:1.05;letter-spacing:-.5px}
+  h1 .grad{background:linear-gradient(92deg,#ffd60a,#ff7a18);
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .role{margin-top:10px;font-size:16.5px;line-height:1.45;color:#c7d7f5}
-  .city{margin-top:8px;font-size:13.5px;color:#8fb3e8;letter-spacing:.04em;text-transform:uppercase}
-  .services{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 4px}
-  .services span{font-size:13px;font-weight:600;color:#dff3ff;
-    background:rgba(34,211,238,.13);border:1px solid rgba(56,189,248,.4);
-    padding:7px 12px;border-radius:999px}
-  .btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-  a.btn,button.btn{
-    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-    padding:16px 18px;border-radius:16px;font-size:16.5px;font-weight:800;
-    text-decoration:none;cursor:pointer;border:1px solid rgba(125,211,252,.35);
-    color:#eef4ff;background:rgba(255,255,255,.07);
-    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
-    font-family:inherit;
+  .tagline{font-size:18px;font-weight:600;line-height:1.45;max-width:38ch;margin:12px auto 0}
+  .place{font-size:14.5px;font-weight:600;color:var(--muted);margin-top:10px;
+    display:flex;align-items:center;justify-content:center;gap:6px}
+  .place svg{width:15px;height:15px;flex:none}
+  .pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:24px 0 4px;list-style:none}
+  .pills li{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;
+    font-size:14px;font-weight:700;background:var(--glass);border:1px solid var(--glass-border)}
+  .pills svg{width:17px;height:17px;flex:none}
+  .actions{display:grid;gap:12px;margin-top:26px}
+  .btn{
+    display:flex;align-items:center;gap:14px;width:100%;min-height:64px;
+    padding:14px 18px;border-radius:20px;text-align:left;text-decoration:none;
+    color:var(--ink);font-family:inherit;cursor:pointer;
+    background:linear-gradient(150deg,rgba(140,185,255,.13),rgba(90,140,255,.05));
+    border:1px solid var(--glass-border);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
   }
-  a.btn:hover,button.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
-  a.btn:active,button.btn:active{transform:scale(.985)}
-  a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  @media (hover:hover){.btn:hover{transform:translateY(-2px)}}
+  .btn:active{transform:scale(.985)}
+  .btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  .btn .ic{width:44px;height:44px;border-radius:14px;flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .btn .ic svg{width:24px;height:24px}
+  .btn .tx{flex:1;min-width:0}
+  .btn .t{display:block;font-size:17px;font-weight:800;line-height:1.25}
+  .btn .s{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.35}
+  .btn .arrow{width:22px;height:22px;flex:none}
   .btn.primary{
-    background:linear-gradient(90deg,var(--orange),var(--yellow));color:#221300;border:none;
-    box-shadow:0 14px 34px rgba(255,140,20,.42);font-size:18px;padding:18px;
+    background:linear-gradient(94deg,#ffd60a,#ffb300 48%,#ff7a18);color:#1c0e00;border:none;
+    box-shadow:0 18px 40px rgba(255,140,20,.4),inset 0 1px 0 rgba(255,255,255,.5);
   }
-  .btn.whats{background:linear-gradient(90deg,#16a34a,#22c55e);color:#04150a;border:none;
-    box-shadow:0 12px 30px rgba(34,197,94,.35)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .grid .btn{font-size:15px;padding:14px 10px}
-  .foot{margin-top:22px;font-size:12.5px;color:#7d9cc9;line-height:1.5}
+  @media (hover:hover){.btn.primary:hover{box-shadow:0 18px 40px rgba(255,140,20,.52),inset 0 1px 0 rgba(255,255,255,.5)}}
+  .btn.primary .ic{background:rgba(28,14,0,.14)}
+  .btn.primary .s{color:rgba(28,14,0,.78)}
+  .ic.whats{background:rgba(37,211,102,.18)}
+  .ic.mail{background:rgba(34,211,238,.16)}
+  .ic.gh{background:rgba(255,255,255,.12)}
+  .ic.in{background:rgba(47,123,255,.22)}
+  .ic.save{background:linear-gradient(135deg,rgba(255,214,10,.28),rgba(255,122,24,.28))}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:380px){.grid2{gap:10px}}
+  .grid2 .btn{flex-direction:column;align-items:flex-start;gap:10px;min-height:104px;padding:16px}
+  .grid2 .t{font-size:15.5px}
+  .grid2 .s{font-size:12.5px}
+  .note{margin-top:24px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.55}
+  .note strong{color:var(--ink)}
+  footer{margin-top:22px;text-align:center;font-size:13px;font-weight:600;color:#8fa3d4}
+  footer .dot{color:var(--orange)}
   .toast{
-    position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);opacity:0;
-    background:#0b2148;color:#eef4ff;border:1px solid rgba(56,189,248,.5);
-    padding:13px 20px;border-radius:14px;font-weight:700;font-size:14.5px;
-    box-shadow:0 18px 44px rgba(0,0,0,.5);transition:all .35s cubic-bezier(.2,.8,.2,1);
-    pointer-events:none;z-index:10;max-width:90vw;text-align:center;
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:10;
+    transform:translate(-50%,80px);opacity:0;pointer-events:none;
+    background:rgba(10,22,52,.94);border:1px solid var(--glass-border);border-radius:18px;
+    padding:13px 20px;font-size:14.5px;font-weight:700;text-align:center;max-width:90vw;
+    box-shadow:0 18px 44px rgba(0,0,0,.5);transition:all .35s cubic-bezier(.2,.8,.25,1);
   }
   .toast.show{transform:translate(-50%,0);opacity:1}
   @media (prefers-reduced-motion:reduce){
-    .card,.mono,.mono::after{animation:none}
-    a.btn,button.btn{transition:none}
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
 </style>
 </head>
 <body>
-  <main class="card">
-    <div class="mono" aria-hidden="true">BE</div>
-    <h1>Bruno <span class="grad">Ectory</span></h1>
-    <p class="role">Sites e sistemas que fazem sua empresa crescer</p>
-    <p class="city">Sorocaba e região · atendimento online</p>
+  <div class="orb a" aria-hidden="true"></div>
+  <div class="orb b" aria-hidden="true"></div>
+  <div class="orb c" aria-hidden="true"></div>
 
-    <div class="services" aria-label="Serviços">
-      <span>Sites institucionais</span>
-      <span>Sistemas sob medida</span>
-      <span>Painéis e automações</span>
-    </div>
+  <main>
+    <section class="card">
+      <div class="mono" aria-hidden="true">BE</div>
+      <h1>Bruno <span class="grad">Ectory</span></h1>
+      <p class="tagline">Sites e sistemas que fazem sua empresa crescer</p>
+      <p class="place">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffb300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Sorocaba · SP — atendo todo o Brasil
+      </p>
 
-    <nav class="btns" aria-label="Links do cartão">
-      <a class="btn primary" href="../">🚀 Ver meu portfólio</a>
-      <a class="btn whats" href="https://wa.me/5515991878527?text=Ol%C3%A1%20Bruno!%20Vi%20seu%20cart%C3%A3o%20digital%20e%20quero%20um%20or%C3%A7amento%20de%20site%2Fsistema%20para%20minha%20empresa." target="_blank" rel="noopener">💬 Pedir orçamento no WhatsApp</a>
-      <div class="grid">
-        <a class="btn" href="mailto:brunoectoryy@gmail.com">✉️ E-mail</a>
-        <button class="btn" id="save" type="button">👤 Salvar contato</button>
-        <a class="btn" href="https://github.com/brunoectory" target="_blank" rel="noopener">🐙 GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/bruno-ectory" target="_blank" rel="noopener">💼 LinkedIn</a>
-      </div>
-    </nav>
+      <ul class="pills" aria-label="Serviços">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+          Sites institucionais
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+          Sistemas sob medida
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="#7db4ff" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+          Painéis e automações
+        </li>
+      </ul>
 
-    <p class="foot">Criação de sites e sistemas para pequenas empresas.<br>Sem marketing, sem SEO — só o site e o sistema, bem feitos.</p>
+      <nav class="actions" aria-label="Links do cartão">
+        <a class="btn primary" href="https://brunoectory.github.io/portifolio-bruno/" target="_blank" rel="noopener">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1c0e00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </span>
+          <span class="tx">
+            <span class="t">Ver meu portfólio</span>
+            <span class="s">Projetos reais que já estão no ar</span>
+          </span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+
+        <a class="btn" href="https://wa.me/5515991878527?text=Ol%C3%A1%2C%20Bruno!%20Vim%20pelo%20seu%20cart%C3%A3o%20digital%20e%20quero%20um%20or%C3%A7amento%20de%20site%2Fsistema%20para%20minha%20empresa." target="_blank" rel="noopener">
+          <span class="ic whats">
+            <svg viewBox="0 0 24 24" fill="#3ce87e" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </span>
+          <span class="tx">
+            <span class="t">Pedir orçamento no WhatsApp</span>
+            <span class="s">+55 15 99187-8527 · resposta rápida</span>
+          </span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+
+        <a class="btn" href="mailto:brunoectoryy@gmail.com?subject=Or%C3%A7amento%20de%20site%2Fsistema">
+          <span class="ic mail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </span>
+          <span class="tx">
+            <span class="t">Enviar e-mail</span>
+            <span class="s">brunoectoryy@gmail.com</span>
+          </span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+
+        <div class="grid2">
+          <a class="btn" href="https://github.com/brunoectory" target="_blank" rel="noopener">
+            <span class="ic gh">
+              <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </span>
+            <span class="tx">
+              <span class="t">GitHub</span>
+              <span class="s">github.com/brunoectory</span>
+            </span>
+          </a>
+
+          <a class="btn" href="https://www.linkedin.com/in/bruno-ectory" target="_blank" rel="noopener">
+            <span class="ic in">
+              <svg viewBox="0 0 24 24" fill="#8fc0ff" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </span>
+            <span class="tx">
+              <span class="t">LinkedIn</span>
+              <span class="s">in/bruno-ectory</span>
+            </span>
+          </a>
+        </div>
+
+        <button class="btn" id="save" type="button">
+          <span class="ic save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+          </span>
+          <span class="tx">
+            <span class="t">Salvar contato</span>
+            <span class="s">Adiciona o Bruno na sua agenda</span>
+          </span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></svg>
+        </button>
+      </nav>
+
+      <p class="note">Precisa de um site novo ou de um sistema pra organizar sua empresa?<br>
+        <strong>Me chama no WhatsApp e a gente conversa sem compromisso.</strong></p>
+    </section>
+
+    <footer>Bruno Ectory <span class="dot">●</span> Sorocaba — SP</footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   document.getElementById('save').addEventListener('click', function () {
-    var vcard = [
-      'BEGIN:VCARD',
-      'VERSION:3.0',
-      'FN:Bruno Ectory',
-      'N:Ectory;Bruno;;;',
-      'TITLE:Criação de sites e sistemas para pequenas empresas',
-      'TEL;TYPE=CELL:+55 15 99187-8527',
-      'EMAIL:brunoectoryy@gmail.com',
-      'URL:https://brunoectory.github.io/portifolio-bruno/',
-      'ADR;TYPE=WORK:;;Sorocaba;SP;;Brasil',
-      'END:VCARD'
-    ].join('\r\n');
-    var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'bruno-ectory.vcf';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    var t = document.getElementById('toast');
-    t.textContent = 'Contato baixado — é só abrir e salvar 👤';
-    t.classList.add('show');
-    setTimeout(function () { t.classList.remove('show'); }, 3200);
+    var toast = document.getElementById('toast');
+    try {
+      var vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Bruno Ectory',
+        'TITLE:Criador de sites e sistemas',
+        'TEL;TYPE=CELL:+5515991878527',
+        'EMAIL:brunoectoryy@gmail.com',
+        'URL:https://brunoectory.github.io/portifolio-bruno/',
+        'ADR;TYPE=WORK:;;Sorocaba;SP;;Brasil',
+        'NOTE:Sites institucionais, sistemas sob medida, painéis e automações para pequenas empresas.',
+        'END:VCARD'
+      ].join('\r\n');
+      var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bruno-ectory.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast.textContent = 'Contato baixado — é só abrir o arquivo pra salvar na agenda.';
+    } catch (e) {
+      toast.textContent = 'Não consegui gerar o contato aqui. Me chama no WhatsApp: +55 15 99187-8527';
+    }
+    toast.classList.add('show');
+    setTimeout(function () { toast.classList.remove('show'); }, 3400);
   });
 </script>
 </body>
