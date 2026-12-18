@@ -56,11 +56,11 @@ const projects = [
     mock: 'leads',
   },
   {
-    id: 'belle', num: '03', tag: 'Loja + atendimento', title: 'Belle Bot',
-    headline: 'Loja com atendimento automático',
-    text: 'E-commerce ligado a um robô de atendimento no WhatsApp: o cliente pergunta, recebe resposta e compra sem esperar horário comercial.',
-    points: ['Catálogo e pedidos organizados', 'Respostas automáticas no WhatsApp', 'Menos venda perdida fora do horário'],
-    mock: 'chat',
+    id: 'jarvis', num: '03', tag: 'Assistente de voz', title: 'Jarvis',
+    headline: 'Um assistente que escuta e responde',
+    text: 'Assistente de voz com visual de HUD futurista: você fala, ele entende, confirma e executa — agenda, rota e lembretes sem tirar a mão do volante.',
+    points: ['Comando de voz com confirmação', 'Visual HUD que reage à sua fala', 'Contexto: agenda, rota e clima'],
+    mock: 'jarvis',
   },
   {
     id: 'devalerta', num: '04', tag: 'Automação', title: 'DevAlerta',
@@ -68,20 +68,6 @@ const projects = [
     text: 'Monitor que avisa no WhatsApp quando um site cai, volta ou apresenta erro. Sua empresa fica sabendo antes do cliente reclamar.',
     points: ['Alertas em tempo real', 'Histórico de quedas e retornos', 'Tranquilidade para o dono'],
     mock: 'alert',
-  },
-  {
-    id: 'ochub', num: '05', tag: 'Painel de gestão', title: 'OcHub',
-    headline: 'Um sistema que organiza',
-    text: 'Painel interno que junta clientes, processos e equipes num lugar só, no lugar de planilhas espalhadas e conversa perdida.',
-    points: ['Tudo num painel só', 'Acesso por usuário e função', 'Feito para o processo da empresa'],
-    mock: 'panel',
-  },
-  {
-    id: 'lia', num: '06', tag: 'Atendimento interno', title: 'LIA Service Desk',
-    headline: 'Atendimento sem bagunça',
-    text: 'Central de chamados com fila, prioridade e histórico: cada pedido tem dono, prazo e resposta registrada.',
-    points: ['Fila e prioridade claras', 'Histórico de cada atendimento', 'Nada fica sem resposta'],
-    mock: 'desk',
   },
 ] as const
 
@@ -146,11 +132,20 @@ function Mock({ kind }: { kind: string }) {
           ))}
         </div>
       )}
-      {kind === 'chat' && (
-        <div className="space-y-3">
-          <div className="glass glass-strong rounded-2xl rounded-bl-md p-3 max-w-[80%]">{bar('90%')}</div>
-          <div className="rounded-2xl rounded-br-md p-3 max-w-[80%] ml-auto" style={{ background: 'linear-gradient(92deg,#ff7a18,#ffd21f)' }}>{bar('75%', 'rgba(42,21,3,.55)')}</div>
-          <div className="glass glass-strong rounded-2xl rounded-bl-md p-3 max-w-[65%]">{bar('85%')}</div>
+      {kind === 'jarvis' && (
+        <div className="flex flex-col items-center gap-4 py-2">
+          <div className="relative grid place-items-center" style={{ width: 132, height: 132 }}>
+            <span className="absolute inset-0 rounded-full" style={{ border: '2px dashed rgba(94,180,255,.55)' }} />
+            <span className="absolute rounded-full" style={{ inset: 14, border: '2px solid rgba(34,211,238,.7)', borderTopColor: 'transparent', transform: 'rotate(35deg)' }} />
+            <span className="absolute rounded-full" style={{ inset: 30, border: '2px solid rgba(255,122,24,.8)', borderBottomColor: 'transparent', transform: 'rotate(-25deg)' }} />
+            <span className="rounded-full grid place-items-center text-3xl" style={{ width: 56, height: 56, background: 'linear-gradient(135deg,#ff7a18,#ffd21f)' }}>🎙️</span>
+          </div>
+          <div className="flex items-end gap-1.5 h-10">
+            {[30, 55, 85, 100, 70, 95, 45, 65, 35].map((h, i) => (
+              <div key={i} className="w-2.5 rounded-full" style={{ height: `${h}%`, background: i % 3 === 1 ? 'linear-gradient(180deg,#ffd21f,#ff7a18)' : 'linear-gradient(180deg,#22d3ee,#2f8bff)' }} />
+            ))}
+          </div>
+          <p className="text-xs font-bold muted">“Jarvis, qual meu próximo compromisso?”</p>
         </div>
       )}
       {kind === 'alert' && (
@@ -161,16 +156,6 @@ function Mock({ kind }: { kind: string }) {
             ))}
           </div>
           {bar('60%', 'rgba(255,210,31,.85)')}
-        </div>
-      )}
-      {(kind === 'panel' || kind === 'desk') && (
-        <div className="grid grid-cols-3 gap-3">
-          <div className="space-y-2">{bar('90%')}{bar('75%')}{bar('85%')}{bar('65%')}</div>
-          <div className="col-span-2 space-y-3">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="glass glass-strong rounded-2xl p-3 space-y-2">{bar('65%')}{bar('40%', i === 0 ? 'rgba(255,122,24,.85)' : 'rgba(94,180,255,.5)')}</div>
-            ))}
-          </div>
         </div>
       )}
     </div>
