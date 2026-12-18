@@ -15,6 +15,13 @@
   --cyan: #22d3ee;
   --on-gradient: #2a1503;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  /* Brilhos quentes do fundo (laranja/amarelo) */
+  --glow-orange: rgba(255, 122, 24, 0.55);
+  --glow-yellow: rgba(255, 210, 31, 0.38);
+  --glow-ember: rgba(255, 87, 34, 0.42);
+  --glow-blue: rgba(47, 139, 255, 0.34);
+  --glow-cyan: rgba(34, 211, 238, 0.20);
+  --center-shade: rgba(5, 15, 38, 0.62);
 }
 html[data-theme='light'] {
   --bg: #eaf3ff;
@@ -26,6 +33,13 @@ html[data-theme='light'] {
   --muted: #33507e;
   --faint: #4a6b9e;
   --shadow: 0 24px 50px rgba(30, 80, 160, 0.18);
+  /* Brilhos quentes no tema claro: pêssego/amarelo suave, sem lavar o texto escuro */
+  --glow-orange: rgba(255, 138, 42, 0.42);
+  --glow-yellow: rgba(255, 205, 40, 0.40);
+  --glow-ember: rgba(255, 110, 64, 0.30);
+  --glow-blue: rgba(70, 150, 255, 0.30);
+  --glow-cyan: rgba(56, 200, 235, 0.22);
+  --center-shade: rgba(240, 247, 255, 0.55);
 }
 
 html { scroll-behavior: smooth; }
@@ -39,13 +53,45 @@ body {
 ::selection { background: var(--orange); color: #fff; }
 
 .bg-scene {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
   background:
-    radial-gradient(60rem 40rem at 85% -10%, rgba(255, 122, 24, 0.28), transparent 60%),
-    radial-gradient(50rem 36rem at -10% 30%, rgba(47, 139, 255, 0.30), transparent 60%),
-    radial-gradient(44rem 30rem at 70% 90%, rgba(34, 211, 238, 0.16), transparent 60%),
-    linear-gradient(160deg, var(--bg), var(--bg-2));
+    /* Pôr do sol quente: laranja/amarelo fortes nas bordas e cantos */
+    radial-gradient(58rem 42rem at 92% -12%, var(--glow-orange), transparent 62%),
+    radial-gradient(40rem 30rem at 78% 4%, var(--glow-yellow), transparent 60%),
+    radial-gradient(52rem 38rem at -14% 88%, var(--glow-ember), transparent 62%),
+    radial-gradient(36rem 28rem at 6% 108%, var(--glow-yellow), transparent 60%),
+    radial-gradient(34rem 26rem at 104% 62%, var(--glow-orange), transparent 60%),
+    /* Contraponto frio azul/ciano */
+    radial-gradient(52rem 38rem at -12% 22%, var(--glow-blue), transparent 62%),
+    radial-gradient(44rem 32rem at 72% 96%, var(--glow-cyan), transparent 60%),
+    linear-gradient(160deg, var(--bg), var(--bg-2) 55%, var(--bg));
 }
+/* Orbes quentes desfocados atrás do hero/cenas */
+.bg-scene::before {
+  content: ""; position: absolute; inset: -10%;
+  background:
+    radial-gradient(26rem 26rem at 88% 8%, var(--glow-yellow), transparent 65%),
+    radial-gradient(22rem 22rem at 4% 78%, var(--glow-orange), transparent 65%),
+    radial-gradient(18rem 18rem at 96% 84%, var(--glow-ember), transparent 65%);
+  filter: blur(28px) saturate(1.25);
+}
+/* Vinheta central: centro mais escuro (ou claro no tema claro) onde o texto mora */
+.bg-scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 72% 62% at 50% 42%, var(--center-shade), transparent 72%);
+}
+/* Brilho quente atrás de cada cena de projeto, alternando com o azul */
+#projetos article::before, #demo::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -8% -12%; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow-orange), var(--glow-yellow) 45%, transparent 72%);
+  filter: blur(46px); opacity: 0.55;
+}
+#projetos article:nth-child(even)::before {
+  background: radial-gradient(closest-side, var(--glow-yellow), var(--glow-ember) 48%, transparent 72%);
+}
+#demo { position: relative; }
+#demo::before { inset: -6% -10%; opacity: 0.5; }
 .glass {
   background: var(--surface);
   border: 1px solid var(--border);
