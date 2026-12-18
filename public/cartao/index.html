@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruno Ectory — Cartão Digital</title>
+<meta name="description" content="Bruno Ectory — criação de sites e sistemas para pequenas empresas. Veja o portfólio e peça um orçamento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bruno Ectory — Sites e sistemas para sua empresa crescer">
+<meta property="og:description" content="Cartão digital: portfólio, WhatsApp de orçamento, GitHub e LinkedIn.">
+<meta name="theme-color" content="#07142e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a18'/%3E%3Cstop offset='1' stop-color='%23ffd21f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2307142e'/%3E%3Ctext x='50' y='68' font-size='48' font-family='Arial' font-weight='bold' text-anchor='middle' fill='url(%23g)'%3EBE%3C/text%3E%3C/svg%3E">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--navy:#07142e;--orange:#ff7a18;--yellow:#ffd21f;--cyan:#22d3ee;--blue:#38bdf8}
+  html,body{min-height:100%}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(60% 45% at 15% 0%,rgba(255,122,24,.38),transparent 65%),
+      radial-gradient(55% 40% at 90% 12%,rgba(255,210,31,.26),transparent 65%),
+      radial-gradient(70% 55% at 50% 110%,rgba(34,211,238,.30),transparent 65%),
+      linear-gradient(160deg,#0a1c40 0%,var(--navy) 55%,#040b1d 100%);
+    color:#eef4ff;display:flex;align-items:center;justify-content:center;
+    padding:28px 16px 36px;overflow-x:hidden;
+  }
+  .card{
+    width:100%;max-width:430px;position:relative;text-align:center;
+    background:linear-gradient(160deg,rgba(56,189,248,.14),rgba(255,255,255,.05) 45%,rgba(255,122,24,.10));
+    border:1px solid rgba(125,211,252,.35);border-radius:28px;
+    padding:38px 26px 28px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);
+    animation:rise .8s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .mono{
+    width:96px;height:96px;margin:0 auto 18px;border-radius:28px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    font-size:40px;font-weight:900;letter-spacing:.02em;color:#1a1002;
+    background:linear-gradient(135deg,var(--orange),var(--yellow));
+    box-shadow:0 18px 44px rgba(255,140,20,.45),inset 0 2px 0 rgba(255,255,255,.55);
+    animation:float 4.5s ease-in-out infinite;
+  }
+  .mono::after{content:"";position:absolute;inset:-10px;border-radius:34px;
+    border:1px solid rgba(56,189,248,.55);animation:pulse 4.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+  @keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.95;transform:scale(1.035)}}
+  h1{font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.01em}
+  h1 .grad{background:linear-gradient(90deg,var(--orange),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{margin-top:10px;font-size:16.5px;line-height:1.45;color:#c7d7f5}
+  .city{margin-top:8px;font-size:13.5px;color:#8fb3e8;letter-spacing:.04em;text-transform:uppercase}
+  .services{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 4px}
+  .services span{font-size:13px;font-weight:600;color:#dff3ff;
+    background:rgba(34,211,238,.13);border:1px solid rgba(56,189,248,.4);
+    padding:7px 12px;border-radius:999px}
+  .btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+  a.btn,button.btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    padding:16px 18px;border-radius:16px;font-size:16.5px;font-weight:800;
+    text-decoration:none;cursor:pointer;border:1px solid rgba(125,211,252,.35);
+    color:#eef4ff;background:rgba(255,255,255,.07);
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    font-family:inherit;
+  }
+  a.btn:hover,button.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+  a.btn:active,button.btn:active{transform:scale(.985)}
+  a.btn:focus-visible,button.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  .btn.primary{
+    background:linear-gradient(90deg,var(--orange),var(--yellow));color:#221300;border:none;
+    box-shadow:0 14px 34px rgba(255,140,20,.42);font-size:18px;padding:18px;
+  }
+  .btn.whats{background:linear-gradient(90deg,#16a34a,#22c55e);color:#04150a;border:none;
+    box-shadow:0 12px 30px rgba(34,197,94,.35)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid .btn{font-size:15px;padding:14px 10px}
+  .foot{margin-top:22px;font-size:12.5px;color:#7d9cc9;line-height:1.5}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);opacity:0;
+    background:#0b2148;color:#eef4ff;border:1px solid rgba(56,189,248,.5);
+    padding:13px 20px;border-radius:14px;font-weight:700;font-size:14.5px;
+    box-shadow:0 18px 44px rgba(0,0,0,.5);transition:all .35s cubic-bezier(.2,.8,.2,1);
+    pointer-events:none;z-index:10;max-width:90vw;text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  @media (prefers-reduced-motion:reduce){
+    .card,.mono,.mono::after{animation:none}
+    a.btn,button.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="mono" aria-hidden="true">BE</div>
+    <h1>Bruno <span class="grad">Ectory</span></h1>
+    <p class="role">Sites e sistemas que fazem sua empresa crescer</p>
+    <p class="city">Sorocaba e região · atendimento online</p>
+
+    <div class="services" aria-label="Serviços">
+      <span>Sites institucionais</span>
+      <span>Sistemas sob medida</span>
+      <span>Painéis e automações</span>
+    </div>
+
+    <nav class="btns" aria-label="Links do cartão">
+      <a class="btn primary" href="../">🚀 Ver meu portfólio</a>
+      <a class="btn whats" href="https://wa.me/5515991878527?text=Ol%C3%A1%20Bruno!%20Vi%20seu%20cart%C3%A3o%20digital%20e%20quero%20um%20or%C3%A7amento%20de%20site%2Fsistema%20para%20minha%20empresa." target="_blank" rel="noopener">💬 Pedir orçamento no WhatsApp</a>
+      <div class="grid">
+        <a class="btn" href="mailto:brunoectoryy@gmail.com">✉️ E-mail</a>
+        <button class="btn" id="save" type="button">👤 Salvar contato</button>
+        <a class="btn" href="https://github.com/brunoectory" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/bruno-ectory" target="_blank" rel="noopener">💼 LinkedIn</a>
+      </div>
+    </nav>
+
+    <p class="foot">Criação de sites e sistemas para pequenas empresas.<br>Sem marketing, sem SEO — só o site e o sistema, bem feitos.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  document.getElementById('save').addEventListener('click', function () {
+    var vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:Bruno Ectory',
+      'N:Ectory;Bruno;;;',
+      'TITLE:Criação de sites e sistemas para pequenas empresas',
+      'TEL;TYPE=CELL:+55 15 99187-8527',
+      'EMAIL:brunoectoryy@gmail.com',
+      'URL:https://brunoectory.github.io/portifolio-bruno/',
+      'ADR;TYPE=WORK:;;Sorocaba;SP;;Brasil',
+      'END:VCARD'
+    ].join('\r\n');
+    var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'bruno-ectory.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    var t = document.getElementById('toast');
+    t.textContent = 'Contato baixado — é só abrir e salvar 👤';
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 3200);
+  });
+</script>
+</body>
+</html>
