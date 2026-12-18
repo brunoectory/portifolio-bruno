@@ -38,10 +38,10 @@ Enquanto as faixas não forem validadas com essa análise, o site mostra só "Pe
 A cena da Central de Leads usa dois arquivos em `public/`:
 
 - `video-demo-prospeccao.mp4` (24s, 9:16, dados fictícios)
-- `video-demo-prospeccao-poster.jpg`
+- `Poster.jpeg`
 
 Eles são binários e **não sobem pelo conector do GitHub** (só texto). Para colocar no repositório:
-arraste os dois arquivos para a pasta `public/` na página do GitHub, ou rode `git add public/video-demo-prospeccao.mp4 public/video-demo-prospeccao-poster.jpg && git commit && git push` num clone local.
+arraste os dois arquivos para a pasta `public/` na página do GitHub, ou rode `git add public/video-demo-prospeccao.mp4 public/Poster.jpeg && git commit && git push` num clone local.
 
 ## Publicar
 

@@ -360,12 +360,12 @@ export default function App() {
               <div className="glass rounded-[2.6rem] p-2.5" style={{ transform: 'rotate(-2deg)' }}>
                 <div className="rounded-[2.1rem] overflow-hidden relative bg-black aspect-[9/16]">
                   {playing ? (
-                    <video src={`${import.meta.env.BASE_URL}video-demo-prospeccao.mp4`} poster={`${import.meta.env.BASE_URL}video-demo-prospeccao-poster.jpg`}
+                    <video src={`${import.meta.env.BASE_URL}video-demo-prospeccao.mp4`} poster={`${import.meta.env.BASE_URL}Poster.jpeg`}
                       controls autoPlay playsInline className="w-full h-full object-cover" />
                   ) : (
                     <button type="button" onClick={() => setPlaying(true)} className="w-full h-full relative block"
                       aria-label="Assistir ao vídeo demo da Central de Leads">
-                      <img src={`${import.meta.env.BASE_URL}video-demo-prospeccao-poster.jpg`} alt="Tela da Central de Leads com funil e leads fictícios"
+                      <img src={`${import.meta.env.BASE_URL}Poster.jpeg`} alt="Tela da Central de Leads com funil e leads fictícios"
                         className="w-full h-full object-cover" loading="lazy" />
                       <span className="absolute inset-0 grid place-items-center">
                         <span className="grad-btn rounded-full w-16 h-16 grid place-items-center text-2xl" aria-hidden="true">▶</span>
