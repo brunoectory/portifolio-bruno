@@ -128,18 +128,60 @@
     box-shadow:0 18px 44px rgba(0,0,0,.5);transition:all .35s cubic-bezier(.2,.8,.25,1);
   }
   .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* Liquid Glass nos destaques do cartão: blur + saturate(180%),
+     reflexos especulares e refração SVG (fallback gracioso no Safari). */
+  .card{
+    background:linear-gradient(135deg,rgba(255,255,255,.20) 0%,rgba(120,180,255,.08) 48%,rgba(255,150,40,.13) 100%),rgba(8,22,54,.55);
+    border:1px solid rgba(255,255,255,.38);
+    backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+    box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.65),
+      inset 0 -2px 6px rgba(255,255,255,.18),inset 2px 0 8px rgba(255,255,255,.14),inset -2px 0 8px rgba(255,255,255,.14);
+  }
+  .card::before{z-index:2}
+  .card::after{z-index:2}
+  .card>*{position:relative;z-index:1}
+  .liquid-refraction{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    backdrop-filter:url(#liquid-refraction);-webkit-backdrop-filter:url(#liquid-refraction)}
+  .btn{position:relative;overflow:hidden;isolation:isolate;
+    backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(255,255,255,.14)}
+  .btn>*{position:relative;z-index:1}
+  .btn.primary{border:1px solid rgba(255,255,255,.5);
+    box-shadow:0 18px 40px rgba(255,140,20,.4),inset 0 1px 1px rgba(255,255,255,.85),inset 0 -3px 8px rgba(255,122,24,.35)}
+  .btn.primary::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    backdrop-filter:url(#liquid-refraction);-webkit-backdrop-filter:url(#liquid-refraction)}
+  .btn.primary::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.05) 55%,transparent)}
+  .pills li{backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.45)}
+  @media (prefers-reduced-transparency:reduce){
+    .card,.btn,.pills li{background:rgba(10,24,58,.94);backdrop-filter:none;-webkit-backdrop-filter:none}
+    .btn.primary{background:linear-gradient(94deg,#ffd60a,#ffb300 48%,#ff7a18)}
+    .liquid-refraction,.btn.primary::before,.btn.primary::after{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .liquid-refraction,.btn.primary::before{display:none}
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
 </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="liquid-refraction">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs></svg>
   <div class="orb a" aria-hidden="true"></div>
   <div class="orb b" aria-hidden="true"></div>
   <div class="orb c" aria-hidden="true"></div>
 
   <main>
     <section class="card">
+      <span class="liquid-refraction" aria-hidden="true"></span>
       <div class="mono" aria-hidden="true">BE</div>
       <h1>Bruno <span class="grad">Ectory</span></h1>
       <p class="tagline">Sites e sistemas que fazem sua empresa crescer</p>

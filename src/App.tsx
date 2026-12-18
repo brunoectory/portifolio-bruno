@@ -354,8 +354,17 @@ export default function App() {
   return (
     <>
       <div className="bg-scene" aria-hidden="true" />
+      {/* Filtro SVG de refração do Liquid Glass (Chromium; fallback gracioso nos demais) */}
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <defs>
+          <filter id="liquid-refraction">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
       <header className="fixed top-0 inset-x-0 z-50">
-        <div className="glass mx-3 mt-3 rounded-2xl px-4 py-3 flex items-center justify-between max-w-6xl lg:mx-auto">
+        <div className="glass liquid-glass mx-3 mt-3 rounded-2xl px-4 py-3 flex items-center justify-between max-w-6xl lg:mx-auto">
           <a href="#topo" className="font-black text-lg">{config.displayName}<span className="grad-text">.</span></a>
           <nav className="hidden md:flex gap-6 text-sm font-semibold muted">
             <a href="#projetos">Projetos</a><a href="#demo">Demo</a><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a>
@@ -364,7 +373,7 @@ export default function App() {
             <button type="button" onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
               className="glass rounded-full w-10 h-10 grid place-items-center">{theme === 'dark' ? '☀️' : '🌙'}</button>
-            <a href="#orcamento" className="grad-btn rounded-full px-4 py-2 text-sm">Pedir orçamento</a>
+            <a href="#orcamento" className="grad-btn liquid-btn rounded-full px-4 py-2 text-sm">Pedir orçamento</a>
           </div>
         </div>
       </header>
@@ -373,7 +382,7 @@ export default function App() {
         {/* ===== Abertura: scroll monta a cena ===== */}
         <section ref={heroRef} style={{ height: '320vh' }} aria-label="Abertura">
           <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-5 text-center overflow-hidden">
-            <p className="glass rounded-full px-4 py-1.5 text-sm font-bold muted mb-5">
+            <p className="glass liquid-glass rounded-full px-4 py-1.5 text-sm font-bold muted mb-5">
               {config.role} · {config.city}
             </p>
             <h1 key={stage} className="mask-title mask-title-hero text-4xl sm:text-6xl lg:text-7xl font-black max-w-4xl leading-tight"
@@ -393,7 +402,7 @@ export default function App() {
             <div ref={heroSceneRef} className="hero-scene relative w-full max-w-3xl h-56 sm:h-64 mt-10" aria-hidden="true">
               <div className="absolute left-0 top-6 w-44 sm:w-56 text-left" style={piece(-160, 60, -14, 0)}>
                 <div className="hero-float" style={{ ['--depth' as string]: '10px', ['--float-delay' as string]: '0s' }}>
-                  <div className="glass rounded-3xl p-4">
+                  <div className="glass liquid-glass rounded-3xl p-4">
                     <div className="h-16 rounded-2xl mb-3" style={{ background: 'linear-gradient(135deg,#ff7a18,#ffd21f)' }} />
                     <div className="h-2.5 rounded-full mb-2" style={{ background: 'rgba(94,180,255,.6)', width: '80%' }} />
                     <div className="h-2.5 rounded-full" style={{ background: 'rgba(94,180,255,.35)', width: '55%' }} />
@@ -403,7 +412,7 @@ export default function App() {
               </div>
               <div className="absolute right-0 top-0 w-28 sm:w-32" style={piece(160, -50, 12, 0.12)}>
                 <div className="hero-float" style={{ ['--depth' as string]: '18px', ['--float-delay' as string]: '-1.6s' }}>
-                  <div className="glass rounded-[2rem] p-3">
+                  <div className="glass liquid-glass rounded-[2rem] p-3">
                     <p className="text-xs font-black">Lead quente 🔥</p>
                     <p className="grad-text text-3xl font-black">97</p>
                     <p className="text-[11px] muted">score de calor</p>
@@ -412,7 +421,7 @@ export default function App() {
               </div>
               <div className="absolute left-[38%] bottom-0" style={piece(0, 130, 6, 0.24)}>
                 <div className="hero-float" style={{ ['--depth' as string]: '14px', ['--float-delay' as string]: '-3.1s' }}>
-                  <div className="glass rounded-3xl px-4 py-3">
+                  <div className="glass liquid-glass rounded-3xl px-4 py-3">
                     <p className="text-sm font-bold">💬 “Quero um orçamento!”</p>
                     <p className="text-[11px] muted">chegando no seu WhatsApp</p>
                   </div>
@@ -420,7 +429,7 @@ export default function App() {
               </div>
               <div className="absolute right-[16%] bottom-8 hidden sm:block" style={piece(90, 110, -8, 0.32)}>
                 <div className="hero-float" style={{ ['--depth' as string]: '7px', ['--float-delay' as string]: '-4.4s' }}>
-                  <div className="glass rounded-3xl p-4">
+                  <div className="glass liquid-glass rounded-3xl p-4">
                     <div className="flex items-end gap-1.5 h-14">
                       {[40, 65, 52, 85, 100].map((h, i) => (
                         <div key={i} className="w-4 rounded-t-md" style={{ height: `${h}%`, background: i === 4 ? 'linear-gradient(180deg,#ffd21f,#ff7a18)' : 'linear-gradient(180deg,#22d3ee,#2f8bff)' }} />
@@ -433,8 +442,8 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap gap-3 justify-center mt-6">
-              <a href="#orcamento" className="grad-btn rounded-full px-6 py-3">Quero isso para minha empresa</a>
-              <a href="#projetos" className="glass rounded-full px-6 py-3 font-bold">Ver projetos reais ↓</a>
+              <a href="#orcamento" className="grad-btn liquid-btn rounded-full px-6 py-3">Quero isso para minha empresa</a>
+              <a href="#projetos" className="glass liquid-glass rounded-full px-6 py-3 font-bold">Ver projetos reais ↓</a>
             </div>
           </div>
         </section>
@@ -590,7 +599,7 @@ export default function App() {
 
         {/* ===== Orçamento ===== */}
         <section id="orcamento" className="max-w-6xl mx-auto px-5 py-16 reveal">
-          <div className="glass rounded-[2rem] p-6 sm:p-10 grid lg:grid-cols-2 gap-10">
+          <div className="glass liquid-glass rounded-[2rem] p-6 sm:p-10 grid lg:grid-cols-2 gap-10">
             <div>
               <MaskedTitle className="text-3xl sm:text-5xl font-black" segments={[{ text: 'Vamos construir a' }, { text: 'sua casa?', grad: true }]} />
               <p className="muted mt-4">
@@ -601,11 +610,11 @@ export default function App() {
                 {message}
               </div>
               {waLink ? (
-                <a href={waLink} target="_blank" rel="noreferrer" className="grad-btn rounded-full px-7 py-3.5 inline-block mt-6">
+                <a href={waLink} target="_blank" rel="noreferrer" className="grad-btn liquid-btn rounded-full px-7 py-3.5 inline-block mt-6">
                   Enviar no WhatsApp 💬
                 </a>
               ) : (
-                <button type="button" onClick={copyMessage} className="grad-btn rounded-full px-7 py-3.5 mt-6">
+                <button type="button" onClick={copyMessage} className="grad-btn liquid-btn rounded-full px-7 py-3.5 mt-6">
                   {copied ? 'Mensagem copiada ✓' : 'Copiar mensagem pronta'}
                 </button>
               )}

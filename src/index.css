@@ -22,6 +22,11 @@
   --glow-blue: rgba(47, 139, 255, 0.34);
   --glow-cyan: rgba(34, 211, 238, 0.20);
   --center-shade: rgba(5, 15, 38, 0.62);
+  /* Liquid Glass (destaques): base translúcida que mantém contraste AA */
+  --liquid-base: rgba(10, 30, 66, 0.52);
+  --liquid-border: rgba(255, 255, 255, 0.38);
+  --liquid-specular: rgba(255, 255, 255, 0.65);
+  --liquid-specular-soft: rgba(255, 255, 255, 0.18);
 }
 html[data-theme='light'] {
   --bg: #eaf3ff;
@@ -40,6 +45,10 @@ html[data-theme='light'] {
   --glow-blue: rgba(70, 150, 255, 0.30);
   --glow-cyan: rgba(56, 200, 235, 0.22);
   --center-shade: rgba(240, 247, 255, 0.55);
+  --liquid-base: rgba(255, 255, 255, 0.58);
+  --liquid-border: rgba(255, 255, 255, 0.75);
+  --liquid-specular: rgba(255, 255, 255, 0.9);
+  --liquid-specular-soft: rgba(255, 255, 255, 0.45);
 }
 
 html { scroll-behavior: smooth; }
@@ -107,6 +116,85 @@ body {
   box-shadow: var(--shadow);
 }
 .glass-strong { background: var(--surface-strong); }
+
+/*
+ * Liquid Glass — só nos destaques (header, hero, botões principais, orçamento):
+ * blur + saturate(180%), reflexos especulares internos e refração SVG nas bordas.
+ * O restante dos cards segue no glass atual, por performance no celular.
+ */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.22) 0%, rgba(94,180,255,.08) 48%, rgba(255,150,40,.14) 100%),
+    var(--liquid-base);
+  border: 1px solid var(--liquid-border);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 1px var(--liquid-specular),
+    inset 0 -2px 6px var(--liquid-specular-soft),
+    inset 2px 0 8px var(--liquid-specular-soft),
+    inset -2px 0 8px var(--liquid-specular-soft);
+}
+/* Refração líquida nas bordas (Chromium); Safari/Firefox ignoram e ficam
+   com blur + saturate + especular, que já é o visual aprovado. */
+.liquid-glass::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; pointer-events: none; opacity: .55;
+  backdrop-filter: url(#liquid-refraction);
+  -webkit-backdrop-filter: url(#liquid-refraction);
+}
+/* Brilho especular diagonal, como luz batendo no vidro */
+.liquid-glass::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.20), transparent 38%, transparent 72%, rgba(255,255,255,.10));
+}
+/* Botão principal em liquid: mantém o gradiente laranja→amarelo da identidade,
+   ganha reflexo especular e saturação de vidro. */
+.liquid-btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.45);
+  backdrop-filter: saturate(180%);
+  -webkit-backdrop-filter: saturate(180%);
+  box-shadow:
+    0 14px 34px rgba(255,140,24,.38),
+    inset 0 1px 1px rgba(255,255,255,.85),
+    inset 0 -3px 8px rgba(255,122,24,.35);
+}
+.liquid-btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.05) 55%, transparent);
+}
+.liquid-btn:hover {
+  box-shadow:
+    0 18px 42px rgba(255,140,24,.48),
+    inset 0 1px 1px rgba(255,255,255,.9),
+    inset 0 -3px 8px rgba(255,122,24,.35);
+}
+/* Nível Leve manda: liquid e refração desligados, volta o glass leve */
+html[data-effect='leve'] .liquid-glass {
+  background: var(--surface);
+  border-color: var(--border);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: var(--shadow);
+}
+html[data-effect='leve'] .liquid-glass::before,
+html[data-effect='leve'] .liquid-glass::after,
+html[data-effect='leve'] .liquid-btn::after { display: none; }
+html[data-effect='leve'] .liquid-btn { backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Transparência reduzida: fundo quase opaco, sem depender do desfoque */
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass, .glass {
+    background: var(--surface-strong);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .liquid-glass::before, .liquid-glass::after, .liquid-btn::after { display: none; }
+}
+
 .grad-text {
   background: linear-gradient(92deg, var(--orange), var(--yellow));
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -215,6 +303,7 @@ html[data-effect='leve'] .reveal { transform: none; transition: opacity .3s ease
   .mask-word > span { transform: none; transition: none; animation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
   body, .glass, .grad-btn, input, select, textarea { transition: none; }
+  .liquid-glass::before { display: none; }
 }
 @keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--tilt,0deg)); } 50% { transform: translateY(-12px) rotate(var(--tilt,0deg)); } }
 .floaty { animation: floaty 6s ease-in-out infinite; }
