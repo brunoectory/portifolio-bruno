@@ -313,6 +313,65 @@ html[data-effect='leve'] .reveal { transform: none; transition: opacity .3s ease
   color: transparent; -webkit-text-stroke: 2px rgba(94, 180, 255, 0.35);
 }
 
+/* Conceitos demonstrativos: mocks no mesmo formato para a grade ficar equilibrada */
+.concept-mock {
+  min-height: 292px;
+  display: flex;
+  flex-direction: column;
+}
+.concept-mock-odonto {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(157, 184, 154, .34), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(255, 176, 32, .22), transparent 38%),
+    var(--surface-strong);
+}
+.odonto-blob {
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: #17352c;
+  background: linear-gradient(145deg, rgba(220, 242, 231, .96), rgba(157, 184, 154, .72) 58%, rgba(255, 214, 165, .82));
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: inset 0 2px 8px rgba(255,255,255,.75), 0 18px 34px rgba(95,157,138,.24);
+  border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
+  animation: odonto-morph 7s ease-in-out infinite;
+}
+@keyframes odonto-morph {
+  0%, 100% { border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%; transform: rotate(-1deg); }
+  50% { border-radius: 44% 56% 58% 42% / 56% 44% 52% 48%; transform: rotate(1.2deg); }
+}
+.odonto-slider {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(157,184,154,.55) 0 48%, rgba(255,255,255,.92) 48% 52%, rgba(255,176,32,.9) 52% 100%);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.18), 0 8px 18px rgba(255,122,24,.18);
+}
+.odonto-slider > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 3px solid #ff7a18;
+  box-shadow: 0 8px 18px rgba(0,0,0,.24), inset 0 1px 2px rgba(255,255,255,.9);
+  animation: odonto-handle 4.2s ease-in-out infinite;
+}
+@keyframes odonto-handle {
+  0%, 100% { transform: translate(-62%, -50%) scaleX(1); }
+  50% { transform: translate(-38%, -50%) scaleX(1.12); }
+}
+.concept-orb-mint {
+  background: radial-gradient(circle at 32% 30%, #e7f7ee, #7fb7a5 55%, #ff9a3c);
+  box-shadow: 0 10px 26px rgba(127, 183, 165, 0.42), inset 0 2px 6px rgba(255,255,255,.7);
+}
+
 /* Conceito Flui CRM: orbe que respira + toggle gooey (Soft UI líquida) */
 .concept-orb {
   width: 34px; height: 34px; border-radius: 50%; display: block;
@@ -339,9 +398,11 @@ html[data-effect='leve'] .reveal { transform: none; transition: opacity .3s ease
   50% { transform: translateX(-3px) scaleX(1.18); }
 }
 html[data-effect='leve'] .concept-orb,
-html[data-effect='leve'] .gooey-toggle > span { animation: none; }
+html[data-effect='leve'] .gooey-toggle > span,
+html[data-effect='leve'] .odonto-blob,
+html[data-effect='leve'] .odonto-slider > span { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .concept-orb, .gooey-toggle > span { animation: none !important; }
+  .concept-orb, .gooey-toggle > span, .odonto-blob, .odonto-slider > span { animation: none !important; }
 }
 input, select, textarea {
   background: var(--surface-strong); color: var(--text);

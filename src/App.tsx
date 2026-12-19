@@ -140,6 +140,21 @@ const concepts = [
       'Microinterações vivas em cada tela',
     ],
     demoUrl: 'https://muse.ai/s/prototipo-crm-liquid-hz78xwxyxbc9hd/Y_hEKNYXm6nWe74-sQESc1YlS5mdTKFRhJ8lHiHApFg',
+    mock: 'crm',
+  },
+  {
+    id: 'odontologia-sua-marca',
+    tag: 'Conceito demonstrativo · dados fictícios',
+    title: 'Odontologia · Sua Marca aqui',
+    headline: 'Sua clínica, do seu jeito',
+    text: 'Conceito de site para clínica odontológica em Soft UI líquida: montamos com a sua marca, suas cores e seus tratamentos — do jeito que você quiser. Hero calmo, especialidades que derretem e agendamento pelo WhatsApp para o paciente se imaginar no seu consultório.',
+    points: [
+      'Orbe de respiração e especialidades líquidas',
+      'Antes/depois de clareamento arrastável',
+      'Agendamento e cartão digital pelo WhatsApp',
+    ],
+    demoUrl: 'https://muse.ai/s/prototipo-odontologia-liquid-xrxn78xxjxsqbfxv/g6pNw4sWkhVq3dwa3I8meVKqifepBTe0WgacGLGRo6c',
+    mock: 'odontologia',
   },
 ] as const
 
@@ -234,15 +249,57 @@ function Mock({ kind }: { kind: string }) {
   )
 }
 
-/* ---------- mock do conceito Flui CRM (funil líquido em CSS) ---------- */
-function ConceptMock() {
+/* ---------- mocks dos conceitos demonstrativos (CSS, sem imagem de terceiro) ---------- */
+function ConceptMock({ kind }: { kind: string }) {
+  if (kind === 'odontologia') {
+    return (
+      <div className="glass glass-strong concept-mock concept-mock-odonto rounded-3xl p-5 floaty" style={{ ['--tilt' as string]: '-1.1deg' }} aria-hidden="true">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <p className="font-black text-lg leading-tight">Sua Marca <span style={{ color: '#ff7a18' }}>aqui</span></p>
+          <span className="concept-orb concept-orb-mint" />
+        </div>
+        <div className="grid grid-cols-[1.05fr_.95fr] gap-3 items-stretch">
+          <div className="odonto-blob">
+            <svg viewBox="0 0 64 64" className="w-16 h-16" fill="none" aria-hidden="true">
+              <path d="M20 10c-7 0-12 5-12 13 0 5 2 8 3.4 12 1.2 3.6 2 8.5 2.7 13.5.5 3.8 1.2 8.5 4.4 8.5 3.8 0 3.9-6.2 5.2-10.2.8-2.4 2-4.3 4.3-4.3s3.5 1.9 4.3 4.3c1.3 4 1.4 10.2 5.2 10.2 3.2 0 3.9-4.7 4.4-8.5.7-5 1.5-9.9 2.7-13.5C46 31 48 28 48 23c0-8-5-13-12-13-3.6 0-5.2 1.8-8 1.8S23.6 10 20 10Z" fill="rgba(255,255,255,.94)" />
+              <path d="M18 27c3.5 4.2 7.6 6.3 14 6.3S42.5 31.2 46 27" stroke="#5f9d8a" strokeWidth="3" strokeLinecap="round" />
+              <path d="M49 7l1.2 3.8L54 12l-3.8 1.2L49 17l-1.2-3.8L44 12l3.8-1.2L49 7Z" fill="#ffb020" />
+            </svg>
+            <p className="text-xs font-black mt-2">Sorriso em foco</p>
+          </div>
+          <div className="space-y-2">
+            {['Implantes', 'Clareamento', 'Alinhadores'].map((item, i) => (
+              <div key={item} className="glass rounded-2xl px-3 py-2.5 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: ['#7fb7a5', '#ffb020', '#ff7a18'][i] }} />
+                <p className="text-xs font-bold leading-tight">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-5">
+          <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-wide">
+            <span style={{ color: '#9db89a' }}>Antes</span>
+            <span style={{ color: '#ff7a18' }}>Depois</span>
+          </div>
+          <div className="odonto-slider mt-2"><span /></div>
+        </div>
+        <div className="flex items-center justify-between gap-3 mt-5">
+          <p className="text-xs font-bold muted">Ter · manhã</p>
+          <span className="rounded-full px-3 py-1.5 text-xs font-black" style={{ background: 'linear-gradient(92deg,#7fb7a5,#ffb020)', color: '#10231d' }}>
+            Agendar no WhatsApp
+          </span>
+        </div>
+      </div>
+    )
+  }
+
   const cols = [
     { label: 'Novos', color: '#9db89a', cards: ['Clínica Vitta', 'Studio Lume'] },
     { label: 'Em conversa', color: '#ffb020', cards: ['Papelaria Central'] },
     { label: 'Fechando', color: '#ff7a18', cards: ['Academia Corpo Livre'] },
   ]
   return (
-    <div className="glass glass-strong rounded-3xl p-5 floaty" style={{ ['--tilt' as string]: '1.2deg' }} aria-hidden="true">
+    <div className="glass glass-strong concept-mock rounded-3xl p-5 floaty" style={{ ['--tilt' as string]: '1.2deg' }} aria-hidden="true">
       <div className="flex items-center justify-between mb-4">
         <p className="font-black text-lg">Flui<span style={{ color: '#ff7a18' }}>.</span></p>
         <span className="concept-orb" />
@@ -260,7 +317,7 @@ function ConceptMock() {
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-between mt-5">
+      <div className="flex items-center justify-between mt-auto pt-5">
         <p className="text-xs font-bold muted">Lembretes automáticos</p>
         <span className="gooey-toggle"><span /></span>
       </div>
@@ -599,28 +656,27 @@ export default function App() {
             Além dos produtos reais acima, aqui ficam conceitos criados para mostrar possibilidades —
             marca e dados fictícios, sem cliente por trás. É a vitrine do que o seu site ou sistema pode virar.
           </p>
-          <div className="mt-10 space-y-8">
+          <div className="grid lg:grid-cols-2 gap-6 mt-10 items-stretch">
             {concepts.map((concept) => (
-              <article key={concept.id} className="glass liquid-glass rounded-[2rem] p-6 sm:p-10 reveal">
-                <div className="grid md:grid-cols-2 gap-8 items-center">
-                  <div>
-                    <p className="inline-block glass rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide cool-text">
-                      {concept.tag}
-                    </p>
-                    <MaskedTitle as="h3" className="text-3xl sm:text-4xl font-black mt-4" segments={[{ text: concept.headline }]} />
-                    <p className="muted mt-3">{concept.text}</p>
-                    <ul className="mt-4 space-y-1.5 font-semibold">
-                      {concept.points.map((pt) => <li key={pt}>▸ {pt}</li>)}
-                    </ul>
-                    <div className="flex flex-wrap items-center gap-4 mt-7">
-                      <a href={concept.demoUrl} target="_blank" rel="noreferrer"
-                        className="grad-btn liquid-btn rounded-full px-6 py-3">
-                        Abrir demonstração ao vivo ↗
-                      </a>
-                      <p className="faint text-sm font-bold">{concept.title} · conceito, não é cliente real</p>
-                    </div>
+              <article key={concept.id} className="glass liquid-glass rounded-[2rem] p-6 sm:p-8 reveal flex flex-col">
+                <ConceptMock kind={concept.mock} />
+                <div className="flex flex-col flex-1 pt-7">
+                  <p className="self-start glass rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide cool-text">
+                    {concept.tag}
+                  </p>
+                  <p className="grad-text font-black text-sm uppercase tracking-widest mt-5">{concept.title}</p>
+                  <MaskedTitle as="h3" className="text-3xl sm:text-4xl font-black mt-2" segments={[{ text: concept.headline }]} />
+                  <p className="muted mt-3">{concept.text}</p>
+                  <ul className="mt-4 space-y-1.5 font-semibold">
+                    {concept.points.map((pt) => <li key={pt}>▸ {pt}</li>)}
+                  </ul>
+                  <div className="mt-auto pt-7">
+                    <a href={concept.demoUrl} target="_blank" rel="noreferrer"
+                      className="grad-btn liquid-btn rounded-full px-6 py-3 inline-flex w-full sm:w-auto items-center justify-center text-center">
+                      Abrir demonstração ao vivo ↗
+                    </a>
+                    <p className="faint text-sm font-bold mt-3">Conceito demonstrativo — não é cliente real.</p>
                   </div>
-                  <ConceptMock />
                 </div>
               </article>
             ))}
