@@ -367,6 +367,40 @@ html[data-effect='leve'] .reveal { transform: none; transition: opacity .3s ease
   0%, 100% { transform: translate(-62%, -50%) scaleX(1); }
   50% { transform: translate(-38%, -50%) scaleX(1.12); }
 }
+.concept-mock-barber {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(217, 138, 75, .30), transparent 42%),
+    radial-gradient(circle at 90% 16%, rgba(243, 200, 146, .18), transparent 38%),
+    linear-gradient(160deg, rgba(38, 34, 32, .92), rgba(18, 17, 18, .96));
+  color: #f7ead9;
+}
+.concept-mock-barber .muted { color: rgba(247, 234, 217, .72); }
+.barber-blob {
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: #f7ead9;
+  background: linear-gradient(145deg, rgba(74, 55, 40, .96), rgba(38, 32, 30, .92) 58%, rgba(150, 92, 48, .82));
+  border: 1px solid rgba(243,200,146,.45);
+  box-shadow: inset 0 2px 8px rgba(255,255,255,.22), 0 18px 34px rgba(0,0,0,.34);
+  border-radius: 54% 46% 48% 52% / 46% 54% 46% 54%;
+  animation: odonto-morph 7.5s ease-in-out infinite;
+}
+.barber-pole {
+  width: 20px; height: 38px; border-radius: 999px; display: block; flex-shrink: 0;
+  border: 2px solid rgba(243,200,146,.75);
+  background: repeating-linear-gradient(135deg, #f7ead9 0 6px, #b96a32 6px 12px, #2b2725 12px 18px);
+  background-size: 100% 200%;
+  box-shadow: 0 10px 24px rgba(185,106,50,.38), inset 0 1px 3px rgba(255,255,255,.65);
+  animation: barber-pole-spin 3.2s linear infinite;
+}
+@keyframes barber-pole-spin {
+  from { background-position: 0 0; }
+  to { background-position: 0 51px; }
+}
 .concept-orb-mint {
   background: radial-gradient(circle at 32% 30%, #e7f7ee, #7fb7a5 55%, #ff9a3c);
   box-shadow: 0 10px 26px rgba(127, 183, 165, 0.42), inset 0 2px 6px rgba(255,255,255,.7);
@@ -400,9 +434,11 @@ html[data-effect='leve'] .reveal { transform: none; transition: opacity .3s ease
 html[data-effect='leve'] .concept-orb,
 html[data-effect='leve'] .gooey-toggle > span,
 html[data-effect='leve'] .odonto-blob,
+html[data-effect='leve'] .barber-blob,
+html[data-effect='leve'] .barber-pole,
 html[data-effect='leve'] .odonto-slider > span { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .concept-orb, .gooey-toggle > span, .odonto-blob, .odonto-slider > span { animation: none !important; }
+  .concept-orb, .gooey-toggle > span, .odonto-blob, .barber-blob, .barber-pole, .odonto-slider > span { animation: none !important; }
 }
 input, select, textarea {
   background: var(--surface-strong); color: var(--text);

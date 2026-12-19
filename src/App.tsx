@@ -156,6 +156,20 @@ const concepts = [
     demoUrl: 'https://muse.ai/s/prototipo-odontologia-liquid-xrxn78xxjxsqbfxv/g6pNw4sWkhVq3dwa3I8meVKqifepBTe0WgacGLGRo6c',
     mock: 'odontologia',
   },
+  {
+    id: 'barbearia-sua-marca',
+    tag: 'Conceito demonstrativo · dados fictícios',
+    title: 'Barbearia · Sua Marca aqui',
+    headline: 'Sua barbearia, do seu jeito',
+    text: 'Conceito de site para barbearia em grafite e cobre com Liquid Glass: montamos com a sua marca, suas cores e seus serviços — com a cara que você desejar. Serviços que abrem, galeria de cortes e agendamento pelo WhatsApp para o cliente já chegar com horário marcado.',
+    points: [
+      'Corte, barba e combo em cards vivos',
+      'Galeria de cortes e clube de assinatura',
+      'Agendamento e cartão digital pelo WhatsApp',
+    ],
+    demoUrl: 'https://muse.ai/s/prototipo-barbearia-sua-marca-aqui-xuxl78xxxfxpxpxexh4/OSMMROhv_oOx-5Vrzduc4LuwoL9VJlbreja9RxEzSgI',
+    mock: 'barbearia',
+  },
 ] as const
 
 const services = [
@@ -251,6 +265,52 @@ function Mock({ kind }: { kind: string }) {
 
 /* ---------- mocks dos conceitos demonstrativos (CSS, sem imagem de terceiro) ---------- */
 function ConceptMock({ kind }: { kind: string }) {
+  if (kind === 'barbearia') {
+    return (
+      <div className="glass glass-strong concept-mock concept-mock-barber rounded-3xl p-5 floaty" style={{ ['--tilt' as string]: '1.1deg' }} aria-hidden="true">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <p className="font-black text-lg leading-tight">Sua Marca <span style={{ color: '#d98a4b' }}>aqui</span></p>
+          <span className="barber-pole" />
+        </div>
+        <div className="grid grid-cols-[1.05fr_.95fr] gap-3 items-stretch">
+          <div className="barber-blob">
+            <svg viewBox="0 0 64 64" className="w-16 h-16" fill="none" aria-hidden="true">
+              <circle cx="20" cy="46" r="7" stroke="#f3c892" strokeWidth="3.5" />
+              <circle cx="20" cy="18" r="7" stroke="#f3c892" strokeWidth="3.5" />
+              <path d="M25.5 41.5 52 14M25.5 22.5 52 50" stroke="#d98a4b" strokeWidth="3.5" strokeLinecap="round" />
+              <circle cx="33" cy="32" r="2.6" fill="#ffd9a8" />
+            </svg>
+            <p className="text-xs font-black mt-2">Corte em foco</p>
+          </div>
+          <div className="space-y-2">
+            {['Corte', 'Barba', 'Combo'].map((item, i) => (
+              <div key={item} className="glass rounded-2xl px-3 py-2.5 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: ['#d98a4b', '#f3c892', '#ff7a18'][i] }} />
+                <p className="text-xs font-bold leading-tight">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="flex gap-2 mt-5">
+          {['16h', '17h', '18h'].map((hora, i) => (
+            <span key={hora} className="rounded-full px-3 py-1.5 text-xs font-black"
+              style={i === 2
+                ? { background: 'linear-gradient(92deg,#d98a4b,#f3c892)', color: '#241407' }
+                : { background: 'rgba(255,255,255,.10)', color: 'inherit' }}>
+              {hora}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center justify-between gap-3 mt-5">
+          <p className="text-xs font-bold muted">Sex · 18h00</p>
+          <span className="rounded-full px-3 py-1.5 text-xs font-black" style={{ background: 'linear-gradient(92deg,#b96a32,#f3c892)', color: '#241407' }}>
+            Agendar no WhatsApp
+          </span>
+        </div>
+      </div>
+    )
+  }
+
   if (kind === 'odontologia') {
     return (
       <div className="glass glass-strong concept-mock concept-mock-odonto rounded-3xl p-5 floaty" style={{ ['--tilt' as string]: '-1.1deg' }} aria-hidden="true">
@@ -649,23 +709,23 @@ export default function App() {
         </section>
 
         {/* ===== Conceitos demonstrativos (separados dos produtos reais) ===== */}
-        <section id="conceitos" className="max-w-6xl mx-auto px-5 py-14">
+        <section id="conceitos" className="max-w-7xl mx-auto px-5 py-14">
           <p className="cool-text font-black text-sm uppercase tracking-widest reveal">Conceitos demonstrativos</p>
           <MaskedTitle className="text-3xl sm:text-5xl font-black mt-2 reveal" segments={[{ text: 'O que podemos' }, { text: 'construir', grad: true }]} />
           <p className="muted mt-3 max-w-2xl reveal">
             Além dos produtos reais acima, aqui ficam conceitos criados para mostrar possibilidades —
             marca e dados fictícios, sem cliente por trás. É a vitrine do que o seu site ou sistema pode virar.
           </p>
-          <div className="grid lg:grid-cols-2 gap-6 mt-10 items-stretch">
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mt-10 items-stretch">
             {concepts.map((concept) => (
-              <article key={concept.id} className="glass liquid-glass rounded-[2rem] p-6 sm:p-8 reveal flex flex-col">
+              <article key={concept.id} className="glass liquid-glass rounded-[2rem] p-5 sm:p-6 reveal flex flex-col">
                 <ConceptMock kind={concept.mock} />
                 <div className="flex flex-col flex-1 pt-7">
                   <p className="self-start glass rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide cool-text">
                     {concept.tag}
                   </p>
                   <p className="grad-text font-black text-sm uppercase tracking-widest mt-5">{concept.title}</p>
-                  <MaskedTitle as="h3" className="text-3xl sm:text-4xl font-black mt-2" segments={[{ text: concept.headline }]} />
+                  <MaskedTitle as="h3" className="text-2xl sm:text-3xl font-black mt-2" segments={[{ text: concept.headline }]} />
                   <p className="muted mt-3">{concept.text}</p>
                   <ul className="mt-4 space-y-1.5 font-semibold">
                     {concept.points.map((pt) => <li key={pt}>▸ {pt}</li>)}
