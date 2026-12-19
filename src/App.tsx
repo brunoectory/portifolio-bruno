@@ -122,6 +122,27 @@ const projects = [
   },
 ] as const
 
+/*
+ * Conceitos demonstrativos: NÃO são produtos reais nem clientes.
+ * Marca e dados fictícios, criados só para mostrar o que dá para construir.
+ * Ficam em seção separada, depois dos produtos reais.
+ */
+const concepts = [
+  {
+    id: 'flui-crm',
+    tag: 'Conceito demonstrativo · dados fictícios',
+    title: 'Flui CRM',
+    headline: 'Um CRM que se move como líquido',
+    text: 'Conceito de CRM para pequena empresa em Soft UI líquida: os widgets derretem, se dividem e voltam com efeito mola. Funil de vendas que arrasta, clientes, tarefas, agenda e relatórios — navegue na demonstração e sinta como o seu sistema pode ser.',
+    points: [
+      'Funil de vendas com cards que arrastam',
+      'Dashboard, clientes, tarefas e agenda',
+      'Microinterações vivas em cada tela',
+    ],
+    demoUrl: 'https://muse.ai/s/prototipo-crm-liquid-hz78xwxyxbc9hd/Y_hEKNYXm6nWe74-sQESc1YlS5mdTKFRhJ8lHiHApFg',
+  },
+] as const
+
 const services = [
   {
     id: 'site', icon: '🌐', title: 'Site institucional',
@@ -209,6 +230,40 @@ function Mock({ kind }: { kind: string }) {
           {bar('60%', 'rgba(255,210,31,.85)')}
         </div>
       )}
+    </div>
+  )
+}
+
+/* ---------- mock do conceito Flui CRM (funil líquido em CSS) ---------- */
+function ConceptMock() {
+  const cols = [
+    { label: 'Novos', color: '#9db89a', cards: ['Clínica Vitta', 'Studio Lume'] },
+    { label: 'Em conversa', color: '#ffb020', cards: ['Papelaria Central'] },
+    { label: 'Fechando', color: '#ff7a18', cards: ['Academia Corpo Livre'] },
+  ]
+  return (
+    <div className="glass glass-strong rounded-3xl p-5 floaty" style={{ ['--tilt' as string]: '1.2deg' }} aria-hidden="true">
+      <div className="flex items-center justify-between mb-4">
+        <p className="font-black text-lg">Flui<span style={{ color: '#ff7a18' }}>.</span></p>
+        <span className="concept-orb" />
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        {cols.map((col) => (
+          <div key={col.label} className="space-y-2">
+            <p className="text-[11px] font-black uppercase tracking-wide" style={{ color: col.color }}>{col.label}</p>
+            {col.cards.map((card) => (
+              <div key={card} className="glass rounded-2xl px-3 py-2.5">
+                <p className="text-xs font-bold leading-tight">{card}</p>
+                <div className="h-1.5 rounded-full mt-2" style={{ background: `linear-gradient(90deg, ${col.color}, transparent)` }} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-between mt-5">
+        <p className="text-xs font-bold muted">Lembretes automáticos</p>
+        <span className="gooey-toggle"><span /></span>
+      </div>
     </div>
   )
 }
@@ -367,7 +422,7 @@ export default function App() {
         <div className="glass liquid-glass mx-3 mt-3 rounded-2xl px-4 py-3 flex items-center justify-between max-w-6xl lg:mx-auto">
           <a href="#topo" className="font-black text-lg">{config.displayName}<span className="grad-text">.</span></a>
           <nav className="hidden md:flex gap-6 text-sm font-semibold muted">
-            <a href="#projetos">Projetos</a><a href="#demo">Demo</a><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a>
+            <a href="#projetos">Projetos</a><a href="#demo">Demo</a><a href="#conceitos">Conceitos</a><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a>
           </nav>
           <div className="flex items-center gap-2">
             <button type="button" onClick={toggleTheme}
@@ -533,6 +588,42 @@ export default function App() {
               </div>
               <p className="faint text-xs text-center mt-3">Vídeo sob demanda: só carrega quando você aperta o play.</p>
             </div>
+          </div>
+        </section>
+
+        {/* ===== Conceitos demonstrativos (separados dos produtos reais) ===== */}
+        <section id="conceitos" className="max-w-6xl mx-auto px-5 py-14">
+          <p className="cool-text font-black text-sm uppercase tracking-widest reveal">Conceitos demonstrativos</p>
+          <MaskedTitle className="text-3xl sm:text-5xl font-black mt-2 reveal" segments={[{ text: 'O que podemos' }, { text: 'construir', grad: true }]} />
+          <p className="muted mt-3 max-w-2xl reveal">
+            Além dos produtos reais acima, aqui ficam conceitos criados para mostrar possibilidades —
+            marca e dados fictícios, sem cliente por trás. É a vitrine do que o seu site ou sistema pode virar.
+          </p>
+          <div className="mt-10 space-y-8">
+            {concepts.map((concept) => (
+              <article key={concept.id} className="glass liquid-glass rounded-[2rem] p-6 sm:p-10 reveal">
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <p className="inline-block glass rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide cool-text">
+                      {concept.tag}
+                    </p>
+                    <MaskedTitle as="h3" className="text-3xl sm:text-4xl font-black mt-4" segments={[{ text: concept.headline }]} />
+                    <p className="muted mt-3">{concept.text}</p>
+                    <ul className="mt-4 space-y-1.5 font-semibold">
+                      {concept.points.map((pt) => <li key={pt}>▸ {pt}</li>)}
+                    </ul>
+                    <div className="flex flex-wrap items-center gap-4 mt-7">
+                      <a href={concept.demoUrl} target="_blank" rel="noreferrer"
+                        className="grad-btn liquid-btn rounded-full px-6 py-3">
+                        Abrir demonstração ao vivo ↗
+                      </a>
+                      <p className="faint text-sm font-bold">{concept.title} · conceito, não é cliente real</p>
+                    </div>
+                  </div>
+                  <ConceptMock />
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
