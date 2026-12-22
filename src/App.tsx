@@ -170,6 +170,20 @@ const concepts = [
     demoUrl: 'https://muse.ai/s/prototipo-barbearia-sua-marca-aqui-xuxl78xxxfxpxpxexh4/OSMMROhv_oOx-5Vrzduc4LuwoL9VJlbreja9RxEzSgI',
     mock: 'barbearia',
   },
+  {
+    id: 'academia-sua-marca',
+    tag: 'Conceito demonstrativo · dados fictícios',
+    title: 'Academia · Sua Marca aqui',
+    headline: 'Sua academia, sob controle',
+    text: 'Conceito de sistema de gestão para academia em areia fina, verde pinho e abóbora viva com vidro estilo Apple: dashboard com gráficos, alunos, planos, professores e relatórios num lugar só — montamos com a sua marca para você enxergar a operação inteira sem planilha.',
+    points: [
+      'Dashboard com gráficos e alertas de vencimento',
+      'Alunos, planos e matrículas organizados',
+      'Visão do professor e relatórios da operação',
+    ],
+    demoUrl: 'https://muse.ai/s/prototipo-academia-sua-marca-aqui-rl7azxa8xxximxz/GEOesubJvbpxtqMYwLWpy0o2OuhabgMoBmc33e_TU2I',
+    mock: 'academia',
+  },
 ] as const
 
 const services = [
@@ -347,6 +361,39 @@ function ConceptMock({ kind }: { kind: string }) {
           <p className="text-xs font-bold muted">Ter · manhã</p>
           <span className="rounded-full px-3 py-1.5 text-xs font-black" style={{ background: 'linear-gradient(92deg,#7fb7a5,#ffb020)', color: '#10231d' }}>
             Agendar no WhatsApp
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  if (kind === 'academia') {
+    return (
+      <div className="glass glass-strong concept-mock rounded-3xl p-5 floaty" style={{ ['--tilt' as string]: '-1.2deg', background: 'linear-gradient(160deg, rgba(240,230,214,.92), rgba(214,226,211,.88))', color: '#17352a' }} aria-hidden="true">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <p className="font-black text-lg leading-tight">Sua Marca <span style={{ color: '#e8641c' }}>aqui</span></p>
+          <span className="rounded-full px-3 py-1.5 text-xs font-black" style={{ background: '#1e4d3b', color: '#f3ead9' }}>Academia</span>
+        </div>
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          {[['Alunos', '248'], ['Planos', '3'], ['Receita', 'R$ 18k']].map(([label, value]) => (
+            <div key={label} className="rounded-2xl px-3 py-2.5" style={{ background: 'rgba(255,255,255,.55)', border: '1px solid rgba(30,77,59,.18)' }}>
+              <p className="text-[11px] font-black uppercase tracking-wide" style={{ color: '#4c6b5d' }}>{label}</p>
+              <p className="text-base font-black leading-tight">{value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="rounded-2xl px-3 py-3" style={{ background: 'rgba(255,255,255,.5)', border: '1px solid rgba(30,77,59,.18)' }}>
+          <p className="text-[11px] font-black uppercase tracking-wide mb-2" style={{ color: '#4c6b5d' }}>Evolução de alunos</p>
+          <div className="flex items-end gap-2" style={{ height: 56 }}>
+            {[28, 36, 33, 44, 52, 60].map((h, i) => (
+              <span key={i} className="flex-1 rounded-t-lg" style={{ height: h, background: i === 5 ? 'linear-gradient(180deg,#f07d2b,#e8641c)' : 'linear-gradient(180deg,#3f7d63,#1e4d3b)' }} />
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-3 mt-5">
+          <p className="text-xs font-bold" style={{ color: '#4c6b5d' }}>Planos vencendo: 6</p>
+          <span className="rounded-full px-3 py-1.5 text-xs font-black" style={{ background: 'linear-gradient(92deg,#f07d2b,#e8641c)', color: '#fff7ec' }}>
+            Ver dashboard
           </span>
         </div>
       </div>
